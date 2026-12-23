@@ -173,7 +173,7 @@ $$\mathcal{L}_k = -\sum_{t=1}^{T-k} \left( \log \sigma\!\left(\mathbf{z}_{t+k}^{
 After pre-training, the context vectors $\mathbf{c}_t$ are fed into a separate acoustic model in place of log-mel features.
 
 :::note One nuance on the word "autoregressive"
-Some exams describe wav2vec 1.0 as "autoregressive". Strictly speaking, wav2vec 1.0 does not generate one output token at a time conditioned on its own previous outputs. It runs a **causal CNN** over past audio to distinguish future latent frames from distractors. In an exam answer, use the exact contrast "past-only causal CNN" versus "bidirectional masked Transformer", and add one brief line noting that wav2vec 1.0 is causal rather than strictly token-by-token autoregressive.
+The January 2026 end term describes wav2vec 1.0 as "strictly autoregressive". Strictly speaking, wav2vec 1.0 does not generate one output token at a time conditioned on its own previous outputs. It runs a **causal CNN** over past audio to distinguish future latent frames from distractors. In an exam answer, use the exact contrast "past-only causal CNN" versus "bidirectional masked Transformer", and add one brief line noting that wav2vec 1.0 is causal rather than strictly token-by-token autoregressive.
 :::
 
 ### wav2vec 2.0: masking, Transformer, and online quantization

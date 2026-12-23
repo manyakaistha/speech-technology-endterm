@@ -105,7 +105,7 @@ Skip-gram uses two lookup tables of size $|V| \times d$: one for $v_w$ and one f
 
 $$P(w_O \mid w_I) = \frac{\exp(u_{w_O}^\top v_{w_I})}{\sum_{w \in V} \exp(u_w^\top v_{w_I})}.$$
 
-Over the whole corpus, training minimizes the **negative log-likelihood (NLL)** (using natural logs, matching the course convention):
+Over the whole corpus, training minimizes the **negative log-likelihood (NLL)** (using natural logs):
 
 $$\mathcal{L} = -\sum_{t=1}^{|C|} \sum_{\substack{-c \le j \le c \\ j \ne 0}} \log P(w_{t+j} \mid w_t).$$
 
@@ -447,7 +447,7 @@ For $N = 40$, `[MASK]` is $0.80 \times 6 = 4.8$ tokens, not $0.80 \times 40 = 32
 :::
 
 :::extra Later encoders dropped NSP
-These course papers test the original BERT recipe (MLM + NSP). Follow-up encoders such as RoBERTa found that NSP was relatively easy to solve by topic matching alone and dropped it, training longer with MLM and fresh dynamic masks at every epoch.
+This lesson teaches the original BERT recipe (MLM + NSP). Follow-up encoders such as RoBERTa found that NSP was relatively easy to solve by topic matching alone and dropped it, training longer with MLM and fresh dynamic masks at every epoch.
 :::
 
 :::check In a 60-token sequence, what is the expected number of tokens replaced by a random token during BERT MLM training?

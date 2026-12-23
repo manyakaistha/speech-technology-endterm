@@ -95,7 +95,7 @@ Round 2: centers=[(1.5, 1.5), (6.5, 5.5)], J=2.0
 Round 3: centers=[(1.5, 1.5), (6.5, 5.5)], J=2.0
 ```
 
-**Why k-means can miss the global minimum.** Place four points at the corners of a $2 \times 4$ rectangle: $(0, 0), (0, 2), (4, 0), (4, 2)$. Start with centroids at $(2, 0)$ and $(2, 2)$ (top pair vs bottom pair). Every corner is distance $2$ from its own centroid and $\sqrt{20} \approx 4.47$ from the other, so nothing moves. Inertia is $J = 4 \times 2^2 = 16$. Yet if you start at $(0, 1)$ and $(4, 1)$ (left pair vs right pair), every corner is distance $1$ from its centroid, and inertia is $J = 4 \times 1^2 = 4$. Both partitions are stable fixed points, so k-means gets stuck in the worse one depending only on where it began.
+**Why k-means can miss the global minimum.** Place four points at the corners of a $2 \times 4$ rectangle: $(0, 0), (0, 2), (4, 0), (4, 2)$. Start with centroids at $(2, 0)$ and $(2, 2)$ (top pair vs bottom pair). Every corner is distance $2$ from its own centroid and $\sqrt{8} \approx 2.83$ from the other, so nothing moves. Inertia is $J = 4 \times 2^2 = 16$. Yet if you start at $(0, 1)$ and $(4, 1)$ (left pair vs right pair), every corner is distance $1$ from its centroid, and inertia is $J = 4 \times 1^2 = 4$. Both partitions are stable fixed points, so k-means gets stuck in the worse one depending only on where it began.
 
 <figure><svg viewBox="0 0 700 265" role="img" aria-label="Side-by-side comparison of k-means on a 2 by 4 rectangle showing a horizontal split stuck in a local minimum with error 16 and a vertical split at the global minimum with error 4" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
   <rect x="20" y="18" width="310" height="225" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
@@ -408,7 +408,7 @@ It is 0.25. Because the point is equally far from both means and both variances 
 
 $$L = \prod_{j=1}^{N} p(x_j) = \prod_{j=1}^{N} \sum_{i=1}^{k} \pi_i\,\mathcal{N}(x_j; \mu_i, \sigma_i^2).$$
 
-Taking the logarithm (natural log by course convention) gives the **log-likelihood**. Because $\log(ab) = \log a + \log b$, two equivalent ways of writing it are identical:
+Taking the logarithm (natural log, as in the rest of this site) gives the **log-likelihood**. Because $\log(ab) = \log a + \log b$, two equivalent ways of writing it are identical:
 
 $$\log L = \log\!\left(\prod_{j=1}^{N} \sum_{i=1}^{k} \pi_i\,\mathcal{N}(x_j; \mu_i, \sigma_i^2)\right) = \sum_{j=1}^{N} \log\!\left(\sum_{i=1}^{k} \pi_i\,\mathcal{N}(x_j; \mu_i, \sigma_i^2)\right).$$
 

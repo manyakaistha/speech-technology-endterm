@@ -546,8 +546,8 @@ Fill the table row by row (`eps` means empty prefix):
 | **`red`** | 2 | 2 | **1** | 2 | 3 | 4 | 5 |
 | **`box`** | 3 | 3 | **2** | 2 | 3 | 4 | 5 |
 | **`on`** | 4 | 4 | 3 | **2** | 3 | 4 | 5 |
-| **`the`** | 5 | 5 | 4 | 3 | **2** | 3 | 4 |
-| **`desk`** | 6 | 6 | 5 | 4 | 3 | **3** | **3** |
+| **`the`** | 5 | 5 | 4 | 3 | **2** | **3** | 4 |
+| **`desk`** | 6 | 6 | 5 | 4 | 3 | 3 | **3** |
 
 Trace the bold minimum-cost path backwards from bottom-right ($3$) to top-left ($0$):
 - `desk` = `desk` (diagonal, cost 0: match)

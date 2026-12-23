@@ -330,7 +330,7 @@ Every term with $y_k = 0$ vanishes, leaving only $-\ln(p_c)$. Check how this beh
 - If the model is confident and right ($p_c = 0.90$), $\mathcal{L} = -\ln(0.90) \approx 0.1054$, a tiny penalty.
 - If the model is confident and wrong ($p_c = 0.01$), $\mathcal{L} = -\ln(0.01) \approx 4.6052$, a huge penalty.
 
-Why not pick another loss for phoneme classification? **Mean squared error (MSE)** gives flat gradients when a softmax unit is confidently wrong. **Binary cross-entropy** treats each class as an independent yes/no decision, which fits multi-label tagging rather than mutually exclusive phonemes whose probabilities must sum to $1$. **Hinge loss** belongs to margin-based classifiers like SVMs, not calibrated probabilities. (Remember from [Building a classic speech recogniser](learn-asr.html) that calibrated posteriors matter when dividing by class priors.)
+Why not pick another loss for phoneme classification? **Mean squared error (MSE)** gives flat gradients when a softmax unit is confidently wrong. **Binary cross-entropy** treats each class as an independent yes/no decision, which fits multi-label tagging rather than mutually exclusive phonemes whose probabilities must sum to $1$. **Hinge loss** belongs to margin-based classifiers like SVMs, not calibrated probabilities. (Good probabilities matter in speech: at the end of this lesson, a hybrid recogniser divides them by class priors.)
 
 ### Worked example: 3-class softmax and cross-entropy
 
