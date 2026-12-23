@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" width="700" height="380" font-family="sans-serif">
+  <defs>
+    <marker id="arr-dim" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#9691a5" fill-opacity="0.6"/>
+    </marker>
+    <marker id="arr-g" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto">
+      <path d="M0,0.5 L6,3.25 L0,6 Z" fill="#7fd6e0"/>
+    </marker>
+    <marker id="arr-v" markerWidth="5.5" markerHeight="5.5" refX="4.8" refY="2.75" orient="auto">
+      <path d="M0,0.5 L5,2.75 L0,5 Z" fill="#c4b2ff"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="380" fill="#1b1a23"/>
+  <text x="105" y="46" fill="#eeedf3" font-size="16" font-weight="bold" text-anchor="middle">Day 0</text>
+  <text x="275" y="46" fill="#eeedf3" font-size="16" font-weight="bold" text-anchor="middle">Day 1</text>
+  <text x="445" y="46" fill="#eeedf3" font-size="16" font-weight="bold" text-anchor="middle">Day 2</text>
+  <text x="615" y="46" fill="#eeedf3" font-size="16" font-weight="bold" text-anchor="middle">Day 3</text>
+  <line x1="149" y1="100" x2="231" y2="290" stroke="#9691a5" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#arr-dim)"/>
+  <line x1="319" y1="100" x2="401" y2="195" stroke="#9691a5" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#arr-dim)"/>
+  <line x1="489" y1="100" x2="571" y2="195" stroke="#9691a5" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#arr-dim)"/>
+  <line x1="149" y1="100" x2="231" y2="100" stroke="#7fd6e0" stroke-width="2.6" stroke-dasharray="7 4" marker-end="url(#arr-g)"/>
+  <line x1="319" y1="100" x2="401" y2="100" stroke="#7fd6e0" stroke-width="2.6" stroke-dasharray="7 4" marker-end="url(#arr-g)"/>
+  <line x1="489" y1="100" x2="571" y2="100" stroke="#7fd6e0" stroke-width="2.6" stroke-dasharray="7 4" marker-end="url(#arr-g)"/>
+  <line x1="149" y1="100" x2="231" y2="195" stroke="#c4b2ff" stroke-width="3.6" marker-end="url(#arr-v)"/>
+  <line x1="319" y1="195" x2="401" y2="290" stroke="#c4b2ff" stroke-width="3.6" marker-end="url(#arr-v)"/>
+  <line x1="489" y1="290" x2="571" y2="290" stroke="#c4b2ff" stroke-width="3.6" marker-end="url(#arr-v)"/>
+  <rect x="61" y="74" width="88" height="52" rx="8" fill="#24222e" stroke="#c4b2ff" stroke-width="2.6"/>
+  <text x="105" y="96" fill="#eeedf3" font-size="15" font-weight="bold" text-anchor="middle">Sunny</text>
+  <text x="105" y="116" fill="#bebaca" font-size="15" text-anchor="middle">1.000</text>
+  <rect x="61" y="169" width="88" height="52" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.4"/>
+  <text x="105" y="191" fill="#bebaca" font-size="15" font-weight="bold" text-anchor="middle">Cloudy</text>
+  <text x="105" y="211" fill="#bebaca" font-size="15" text-anchor="middle">0</text>
+  <rect x="61" y="264" width="88" height="52" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.4"/>
+  <text x="105" y="286" fill="#bebaca" font-size="15" font-weight="bold" text-anchor="middle">Rainy</text>
+  <text x="105" y="306" fill="#bebaca" font-size="15" text-anchor="middle">0</text>
+  <rect x="231" y="74" width="88" height="52" rx="8" fill="#24222e" stroke="#7fd6e0" stroke-width="2.0"/>
+  <text x="275" y="96" fill="#eeedf3" font-size="15" font-weight="bold" text-anchor="middle">Sunny</text>
+  <text x="275" y="116" fill="#bebaca" font-size="15" text-anchor="middle">0.500</text>
+  <rect x="231" y="169" width="88" height="52" rx="8" fill="#24222e" stroke="#c4b2ff" stroke-width="2.6"/>
+  <text x="275" y="191" fill="#eeedf3" font-size="15" font-weight="bold" text-anchor="middle">Cloudy</text>
+  <text x="275" y="211" fill="#bebaca" font-size="15" text-anchor="middle">0.375</text>
+  <rect x="231" y="264" width="88" height="52" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.4"/>
+  <text x="275" y="286" fill="#bebaca" font-size="15" font-weight="bold" text-anchor="middle">Rainy</text>
+  <text x="275" y="306" fill="#bebaca" font-size="15" text-anchor="middle">0.125</text>
+  <rect x="401" y="74" width="88" height="52" rx="8" fill="#24222e" stroke="#7fd6e0" stroke-width="2.0"/>
+  <text x="445" y="96" fill="#eeedf3" font-size="15" font-weight="bold" text-anchor="middle">Sunny</text>
+  <text x="445" y="116" fill="#bebaca" font-size="15" text-anchor="middle">0.250</text>
+  <rect x="401" y="169" width="88" height="52" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.4"/>
+  <text x="445" y="191" fill="#bebaca" font-size="15" font-weight="bold" text-anchor="middle">Cloudy</text>
+  <text x="445" y="211" fill="#bebaca" font-size="15" text-anchor="middle">0.1875</text>
+  <rect x="401" y="264" width="88" height="52" rx="8" fill="#24222e" stroke="#c4b2ff" stroke-width="2.6"/>
+  <text x="445" y="286" fill="#eeedf3" font-size="15" font-weight="bold" text-anchor="middle">Rainy</text>
+  <text x="445" y="306" fill="#bebaca" font-size="15" text-anchor="middle">0.2344</text>
+  <rect x="571" y="74" width="88" height="52" rx="8" fill="#24222e" stroke="#7fd6e0" stroke-width="2.0"/>
+  <text x="615" y="96" fill="#eeedf3" font-size="15" font-weight="bold" text-anchor="middle">Sunny</text>
+  <text x="615" y="116" fill="#bebaca" font-size="15" text-anchor="middle">0.125</text>
+  <rect x="571" y="169" width="88" height="52" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.4"/>
+  <text x="615" y="191" fill="#bebaca" font-size="15" font-weight="bold" text-anchor="middle">Cloudy</text>
+  <text x="615" y="211" fill="#bebaca" font-size="15" text-anchor="middle">0.0938</text>
+  <rect x="571" y="264" width="88" height="52" rx="8" fill="#24222e" stroke="#c4b2ff" stroke-width="2.6"/>
+  <text x="615" y="286" fill="#eeedf3" font-size="15" font-weight="bold" text-anchor="middle">Rainy</text>
+  <text x="615" y="306" fill="#bebaca" font-size="15" text-anchor="middle">0.1582</text>
+  <!-- Legend -->
+  <line x1="65" y1="350" x2="105" y2="350" stroke="#c4b2ff" stroke-width="3.6"/>
+  <text x="115" y="355" fill="#eeedf3" font-size="15">Viterbi best path: 0.1582 (S→C→R→R)</text>
+  <line x1="405" y1="350" x2="445" y2="350" stroke="#7fd6e0" stroke-width="2.6" stroke-dasharray="7 4"/>
+  <text x="455" y="355" fill="#eeedf3" font-size="15">Greedy: 0.125 (S→S→S→S)</text>
+</svg>

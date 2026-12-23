@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" font-family="sans-serif">
+<rect width="700" height="340" fill="#1b1a23"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#9691a5"/></marker></defs>
+<text x="350" y="28" text-anchor="middle" fill="#eeedf3" font-size="16" font-weight="bold">FastSpeech non-autoregressive TTS architecture</text>
+<rect x="24" y="118" width="110" height="64" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="2"/>
+<text x="79.0" y="145.0" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">Phoneme</text>
+<text x="79.0" y="165.0" text-anchor="middle" fill="#bebaca" font-size="15">embeddings</text>
+<rect x="160" y="110" width="126" height="80" rx="8" fill="#2a2540" stroke="#c4b2ff" stroke-width="2"/>
+<text x="223.0" y="145.0" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">FFT Encoder</text>
+<text x="223.0" y="165.0" text-anchor="middle" fill="#bebaca" font-size="15">(N blocks)</text>
+<rect x="314" y="110" width="126" height="80" rx="8" fill="#1e3038" stroke="#7fd6e0" stroke-width="2"/>
+<text x="377.0" y="145.0" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">Length</text>
+<text x="377.0" y="165.0" text-anchor="middle" fill="#bebaca" font-size="15">Regulator</text>
+<rect x="468" y="110" width="126" height="80" rx="8" fill="#2a2540" stroke="#c4b2ff" stroke-width="2"/>
+<text x="531.0" y="145.0" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">FFT Decoder</text>
+<text x="531.0" y="165.0" text-anchor="middle" fill="#bebaca" font-size="15">(N blocks)</text>
+<rect x="616" y="118" width="66" height="64" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="2"/>
+<text x="649.0" y="145.0" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">Mel</text>
+<text x="649.0" y="165.0" text-anchor="middle" fill="#bebaca" font-size="15">spec.</text>
+<line x1="134" y1="150" x2="158" y2="150" stroke="#9691a5" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="286" y1="150" x2="312" y2="150" stroke="#9691a5" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="440" y1="150" x2="466" y2="150" stroke="#9691a5" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="594" y1="150" x2="614" y2="150" stroke="#9691a5" stroke-width="2" marker-end="url(#arr)"/>
+<text x="223" y="92" text-anchor="middle" fill="#bebaca" font-size="15">+ Pos. encoding</text>
+<text x="531" y="92" text-anchor="middle" fill="#bebaca" font-size="15">+ Pos. encoding</text>
+<rect x="276" y="232" width="202" height="58" rx="8" fill="#1e3038" stroke="#7fd6e0" stroke-width="2"/>
+<text x="377.0" y="256.0" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">Duration Predictor</text>
+<text x="377.0" y="276.0" text-anchor="middle" fill="#bebaca" font-size="15">1D Conv + ReLU + Linear</text>
+<path d="M 300,150 L 300,230" fill="none" stroke="#7fd6e0" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M 377,232 L 377,192" fill="none" stroke="#7fd6e0" stroke-width="2" marker-end="url(#arr)"/>
+<text x="392" y="218" fill="#bebaca" font-size="15">dᵢ (frames)</text>
+<text x="350" y="320" text-anchor="middle" fill="#bebaca" font-size="15">Parallel generation: repeats each phoneme state dᵢ times before decoding all mel frames at once.</text>
+</svg>

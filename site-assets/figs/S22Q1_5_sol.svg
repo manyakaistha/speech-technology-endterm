@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340" font-family="sans-serif">
+  <defs>
+    <marker id="arr-p" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c4b2ff"/>
+    </marker>
+    <marker id="arr-c" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#7fd6e0"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="340" fill="#1b1a23"/>
+  <rect x="20" y="20" width="660" height="260" rx="10" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+
+  <!-- Subtle cluster ellipses -->
+  <ellipse cx="181.8" cy="162.8" rx="98" ry="82" fill="#c4b2ff" fill-opacity="0.06" stroke="#c4b2ff" stroke-opacity="0.35" stroke-dasharray="6 5" stroke-width="1.5"/>
+  <ellipse cx="567.3" cy="179.1" rx="54" ry="62" fill="#7fd6e0" fill-opacity="0.06" stroke="#7fd6e0" stroke-opacity="0.35" stroke-dasharray="6 5" stroke-width="1.5"/>
+
+  <!-- Target cluster centroids (hollow rings) -->
+  <circle cx="181.8" cy="162.8" r="6" fill="none" stroke="#c4b2ff" stroke-width="2" stroke-dasharray="3 2"/>
+  <circle cx="567.3" cy="179.1" r="6" fill="none" stroke="#7fd6e0" stroke-width="2" stroke-dasharray="3 2"/>
+
+  <!-- Data points -->
+  <circle cx="116.9" cy="212.6" r="8" fill="#c4b2ff" stroke="#1b1a23" stroke-width="1.5"/>
+  <circle cx="139.2" cy="126.4" r="8" fill="#c4b2ff" stroke="#1b1a23" stroke-width="1.5"/>
+  <circle cx="224.5" cy="99.5" r="8" fill="#c4b2ff" stroke="#1b1a23" stroke-width="1.5"/>
+  <circle cx="246.6" cy="212.7" r="8" fill="#c4b2ff" stroke="#1b1a23" stroke-width="1.5"/>
+  <circle cx="547.8" cy="211.5" r="8" fill="#7fd6e0" stroke="#1b1a23" stroke-width="1.5"/>
+  <circle cx="586.8" cy="146.6" r="8" fill="#7fd6e0" stroke="#1b1a23" stroke-width="1.5"/>
+
+  <!-- Movement arrows -->
+  <line x1="367.3" y1="179.4" x2="231.6" y2="166.4" stroke="#c4b2ff" stroke-width="3.2" marker-end="url(#arr-p)"/>
+  <line x1="478.3" y1="144.9" x2="542.4" y2="170.1" stroke="#7fd6e0" stroke-width="3.2" marker-end="url(#arr-c)"/>
+
+  <!-- Initial mean crosses -->
+  <line x1="371.3" y1="179.4" x2="393.3" y2="179.4" stroke="#c4b2ff" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="382.3" y1="168.4" x2="382.3" y2="190.4" stroke="#c4b2ff" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="453.3" y1="139.9" x2="475.3" y2="139.9" stroke="#7fd6e0" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="464.3" y1="128.9" x2="464.3" y2="150.9" stroke="#7fd6e0" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Labels -->
+  <text x="382.3" y="213.4" fill="#eeedf3" font-size="18" font-weight="bold" text-anchor="middle">μ₀</text>
+  <text x="464.3" y="119.9" fill="#eeedf3" font-size="18" font-weight="bold" text-anchor="middle">μ₁</text>
+  <text x="181.8" y="268.8" fill="#bebaca" font-size="15" text-anchor="middle">Left cluster (4 points)</text>
+  <text x="567.3" y="269.1" fill="#bebaca" font-size="15" text-anchor="middle">Right cluster (2 points)</text>
+
+  <!-- Direction captions -->
+  <text x="295" y="148" fill="#c4b2ff" font-size="15" text-anchor="middle">moves left</text>
+  <text x="516" y="106" fill="#7fd6e0" font-size="15" text-anchor="middle">moves right</text>
+
+  <!-- Legend bar -->
+  <text x="350" y="314" fill="#bebaca" font-size="15" text-anchor="middle">Assuming π₀ = 0.5 and equal localized variances: + initial means, ○ cluster centroids</text>
+</svg>

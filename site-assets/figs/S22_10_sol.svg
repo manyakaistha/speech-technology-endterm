@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 290" width="700" height="290">
+  <rect x="0" y="0" width="700" height="290" fill="#1b1a23"/>
+
+  <!-- Panel 1: f(x) = min(0, x) -->
+  <rect x="16" y="22" width="212" height="246" rx="12" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="122" y="48" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="16" font-weight="bold">f(x) = min(0, x)</text>
+  <!-- Axes -->
+  <line x1="36" y1="126" x2="208" y2="126" stroke="#9691a5" stroke-width="1.5"/>
+  <line x1="122" y1="68" x2="122" y2="212" stroke="#9691a5" stroke-width="1.5"/>
+  <text x="206" y="144" text-anchor="end" fill="#bebaca" font-family="sans-serif" font-size="15">x</text>
+  <text x="130" y="80" fill="#bebaca" font-family="sans-serif" font-size="15">y</text>
+  <!-- Curve -->
+  <polyline points="46,202 122,126 198,126" fill="none" stroke="#c4b2ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="126" r="4" fill="#c4b2ff"/>
+  <text x="122" y="236" text-anchor="middle" fill="#7fd6e0" font-family="sans-serif" font-size="15" font-weight="bold">Valid (non-linear)</text>
+  <text x="122" y="256" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="15">slope 1 for x &lt; 0, else 0</text>
+
+  <!-- Panel 2: f(x) = 0.7x -->
+  <rect x="244" y="22" width="212" height="246" rx="12" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="350" y="48" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="16" font-weight="bold">f(x) = 0.7x</text>
+  <!-- Axes -->
+  <line x1="264" y1="140" x2="436" y2="140" stroke="#9691a5" stroke-width="1.5"/>
+  <line x1="350" y1="68" x2="350" y2="212" stroke="#9691a5" stroke-width="1.5"/>
+  <text x="434" y="158" text-anchor="end" fill="#bebaca" font-family="sans-serif" font-size="15">x</text>
+  <text x="358" y="80" fill="#bebaca" font-family="sans-serif" font-size="15">y</text>
+  <!-- Curve: slope 0.7 -->
+  <line x1="274" y1="193" x2="426" y2="87" stroke="#7fd6e0" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="350" cy="140" r="4" fill="#7fd6e0"/>
+  <text x="350" y="236" text-anchor="middle" fill="#c4b2ff" font-family="sans-serif" font-size="15" font-weight="bold">Output only (linear)</text>
+  <text x="350" y="256" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="15">constant slope 0.7</text>
+
+  <!-- Panel 3: Shifted bipolar step -->
+  <rect x="472" y="22" width="212" height="246" rx="12" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="578" y="48" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="16" font-weight="bold">Step at x = 0.5</text>
+  <!-- Axes -->
+  <line x1="492" y1="140" x2="664" y2="140" stroke="#9691a5" stroke-width="1.5"/>
+  <line x1="552" y1="68" x2="552" y2="214" stroke="#9691a5" stroke-width="1.5"/>
+  <text x="662" y="158" text-anchor="end" fill="#bebaca" font-family="sans-serif" font-size="15">x</text>
+  <text x="544" y="102" text-anchor="end" fill="#bebaca" font-family="sans-serif" font-size="15">1</text>
+  <!-- Dashed vertical guide at x=0.5 -->
+  <line x1="582" y1="96" x2="582" y2="184" stroke="#4b475c" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Lower ray x <= 0.5 -->
+  <line x1="498" y1="184" x2="582" y2="184" stroke="#c4b2ff" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="582" cy="184" r="5" fill="#c4b2ff"/>
+  <!-- Upper ray x > 0.5 -->
+  <line x1="587" y1="96" x2="658" y2="96" stroke="#c4b2ff" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="582" cy="96" r="5" fill="#24222e" stroke="#c4b2ff" stroke-width="2.5"/>
+  <!-- Labels placed clear of rays -->
+  <rect x="526" y="158" width="24" height="18" rx="3" fill="#24222e"/>
+  <text x="546" y="173" text-anchor="end" fill="#bebaca" font-family="sans-serif" font-size="15">−1</text>
+  <rect x="568" y="144" width="28" height="18" rx="3" fill="#24222e"/>
+  <text x="582" y="159" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="15">0.5</text>
+  <text x="578" y="236" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="15" font-weight="bold">Invalid for backprop</text>
+  <text x="578" y="256" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="15">slope 0 / jump at 0.5</text>
+</svg>

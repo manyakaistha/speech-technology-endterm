@@ -1,0 +1,86 @@
+{
+ "D23F_2": {
+  "note": "Both answers can be defended, so both are accepted here. In training, a masked decoder layer computes every time step at once (True). When generating text, it must produce one token at a time (False). The twin question about the encoder has no such problem: it is plainly True. Write your reason, because the reason is what a marker can credit.",
+  "alt": [
+   "B"
+  ]
+ },
+ "M25Q1_1": {
+  "note": "The options overlap. Speech is non-stationary over a sentence, which is why one Fourier transform is not enough, and quasi-stationary over a short frame, which is why the short-time version works. The course slides label a short frame \"Quasi Stationary\", so A is given as the main answer. C is accepted too.",
+  "alt": [
+   "C"
+  ]
+ },
+ "S22_2": {
+  "note": "The question swaps its own letters: it says event $j$ in state $k$, but the options use state $j$ and symbol $k$, which is the usual order. Option C is right under the usual order."
+ },
+ "S22_8": {
+  "note": "In this course $\\gamma$ means the Viterbi score, so take the largest product. Option D, 0.2282, is the sum of the three products, which would be the forward score."
+ },
+ "J26Q2_12": {
+  "note": "The paper uses `<s>` for both the start and the end. It appears 8 times, but only 4 of those begin a pair, so the denominator is 4. Dividing by 8 gives 1/24, and the probabilities after `<s>` would then add up to only one half."
+ },
+ "D23Q2_2": {
+  "note": "The paper uses `<s>` for both the start and the end. It appears 8 times, but only 4 of those begin a pair, so the denominator is 4. Dividing by 8 gives 1/8, and the probabilities after `<s>` would then add up to only one half."
+ },
+ "J26Q2_13": {
+  "note": "The printed question stops at \"where:\" and never states the moves. With its own start (0, 0) and end (2, 2) there are 6 paths. Many textbooks also require the last move to be a blank, which leaves 3 of the 6. State which rule you use."
+ },
+ "J26Q2_11": {
+  "note": "This ordering is typical for offline recognition with equal data and model size. It is a tendency, not a law: on long or streaming audio, RNN-T can beat an attention model."
+ },
+ "J26Q1_9": {
+  "note": "Two paths tie exactly at 0.00864. Give both, or give one and say that it ties."
+ },
+ "D23A_1": {
+  "note": "This counts every left and right neighbour, including the phoneme itself: 50 × 50. Option A, 2401, is 49 × 49 and would forbid a phoneme from having itself as a neighbour."
+ },
+ "D23Q2_5": {
+  "note": "The table's printed heading shows the XOR symbol, but the text says NAND and the outputs are 1, 1, 1, 0, which is NAND. The heading is corrected here."
+ },
+ "M25_12": {
+  "note": "The question skips the usual division by $\\sqrt{d_k}$. The answer follows the question. With the division, the weights would be [0.284, 0.576, 0.140] and the output [0.424, 0.716]. Key 2 still wins."
+ },
+ "M25_11": {
+  "note": "The question does not give the stride. The answer assumes a stride of 1, which is what makes the two receptive fields equal."
+ },
+ "M25Q1_3": {
+  "note": "Strictly, the sampling rate must be greater than twice the highest frequency, because a sine sampled at exactly twice its frequency can land on every zero. The printed option with \"or equal\" is the intended answer."
+ },
+ "S22Q1_8": {
+  "note": "Strictly, the sampling rate must be greater than twice the highest frequency, because a sine sampled at exactly twice its frequency can land on every zero. The printed option with \"or equal\" is the intended answer."
+ },
+ "M25Q1_2": {
+  "note": "The printed sentence has lost its blank. It has been put back here.",
+  "set": {
+   "s": "Voiced sounds result in ______ speech signals."
+  }
+ },
+ "S22_12": {
+  "note": "The last sentence of the question, about valid sentences, seems to belong to another question. Ignore it."
+ },
+ "S22_14": {
+  "note": "The printed sum uses $t$ for the encoder position and $i$ for the decoder step, the reverse of the sentence before it. The answer follows the formula."
+ },
+ "J26_16": {
+  "note": "wav2vec 1.0 is not autoregressive in the strict sense. It uses only past audio to pick out the correct future frames. \"Past only\" against \"both sides\" is the contrast to write about."
+ },
+ "J26_10": {
+  "note": "RVQ with $K\\times N$ stored codes can name $K^N$ combinations, the same number as one flat codebook of $K^N$ entries. A flat codebook that size would be at least as accurate. The point of the option is the storage saving."
+ },
+ "S22Q1_5": {
+  "note": "The question leaves out the starting weight and the spreads. The answer assumes $\\pi_0=0.5$ and equal, moderate spreads. Say so in your answer."
+ },
+ "S22Q1_4": {
+  "note": "The question does not give the number of clusters. The answer assumes two."
+ },
+ "S22Q1_11": {
+  "note": "The question says distribution function but means the density function, whose total area is 1."
+ },
+ "D23A_5": {
+  "note": "\"Valid\" depends on the marker. Both functions are non-linear and have a slope everywhere, so both can train a network, but neither is a good default. Give the reasons, not only the verdict."
+ },
+ "J23_10": {
+  "note": "The last function can be argued about: it is non-linear, but it jumps at 0.5 and has zero slope below that. Give the reasons, not only the verdict."
+ }
+}

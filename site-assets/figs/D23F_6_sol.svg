@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 390" width="700" height="390" font-family="sans-serif">
+  <rect x="0" y="0" width="700" height="390" fill="#1b1a23"/>
+  <text x="350" y="30" text-anchor="middle" fill="#eeedf3" font-size="18" font-weight="bold">5x5 Input with 3x3 Kernel: Four CNN Settings</text>
+
+  <!-- Panel 1: Kernel (top-left) -->
+  <rect x="20" y="48" width="320" height="156" rx="10" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="180" y="72" text-anchor="middle" fill="#c4b2ff" font-size="16" font-weight="bold">1. Kernel (k=3, p=0, s=1, d=1)</text>
+  <!-- 5x5 grid -->
+  <g transform="translate(46, 86)">
+    <rect x="0" y="0" width="100" height="100" fill="#1b1a23" stroke="#9691a5" stroke-width="1"/>
+    <rect x="0" y="0" width="60" height="60" fill="#c4b2ff" fill-opacity="0.28" stroke="#c4b2ff" stroke-width="2"/>
+    <path d="M20,0 V100 M40,0 V100 M60,0 V100 M80,0 V100 M0,20 H100 M0,40 H100 M0,60 H100 M0,80 H100" stroke="#4b475c" stroke-width="1"/>
+  </g>
+  <text x="172" y="114" fill="#eeedf3" font-size="15">Output: 3x3</text>
+  <text x="172" y="140" fill="#bebaca" font-size="15">3x3 filter slides</text>
+  <text x="172" y="160" fill="#bebaca" font-size="15">1 step at a time.</text>
+
+  <!-- Panel 2: Padding (top-right) -->
+  <rect x="360" y="48" width="320" height="156" rx="10" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="520" y="72" text-anchor="middle" fill="#7fd6e0" font-size="16" font-weight="bold">2. Padding (k=3, p=1, s=1, d=1)</text>
+  <!-- 7x7 padded grid -->
+  <g transform="translate(382, 82)">
+    <rect x="0" y="0" width="112" height="112" fill="#7fd6e0" fill-opacity="0.16" stroke="#7fd6e0" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <rect x="16" y="16" width="80" height="80" fill="#1b1a23" stroke="#9691a5" stroke-width="1.2"/>
+    <rect x="0" y="0" width="48" height="48" fill="#c4b2ff" fill-opacity="0.25" stroke="#c4b2ff" stroke-width="2"/>
+    <path d="M16,0 V112 M32,0 V112 M48,0 V112 M64,0 V112 M80,0 V112 M96,0 V112 M0,16 H112 M0,32 H112 M0,48 H112 M0,64 H112 M0,80 H112 M0,96 H112" stroke="#4b475c" stroke-width="0.9"/>
+  </g>
+  <text x="514" y="114" fill="#eeedf3" font-size="15">Output: 5x5</text>
+  <text x="514" y="140" fill="#bebaca" font-size="15">1-cell zero border</text>
+  <text x="514" y="160" fill="#bebaca" font-size="15">keeps input size.</text>
+
+  <!-- Panel 3: Stride (bottom-left) -->
+  <rect x="20" y="220" width="320" height="156" rx="10" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="180" y="244" text-anchor="middle" fill="#c4b2ff" font-size="16" font-weight="bold">3. Stride (k=3, p=0, s=2, d=1)</text>
+  <g transform="translate(46, 258)">
+    <rect x="0" y="0" width="100" height="100" fill="#1b1a23" stroke="#9691a5" stroke-width="1"/>
+    <rect x="0" y="0" width="60" height="60" fill="#c4b2ff" fill-opacity="0.25" stroke="#c4b2ff" stroke-width="2"/>
+    <rect x="40" y="0" width="60" height="60" fill="#7fd6e0" fill-opacity="0.22" stroke="#7fd6e0" stroke-width="2" stroke-dasharray="4 2"/>
+    <path d="M20,0 V100 M40,0 V100 M60,0 V100 M80,0 V100 M0,20 H100 M0,40 H100 M0,60 H100 M0,80 H100" stroke="#4b475c" stroke-width="1"/>
+  </g>
+  <text x="172" y="286" fill="#eeedf3" font-size="15">Output: 2x2</text>
+  <text x="172" y="312" fill="#bebaca" font-size="15">Kernel jumps 2</text>
+  <text x="172" y="332" fill="#bebaca" font-size="15">cells per step.</text>
+
+  <!-- Panel 4: Dilation (bottom-right) -->
+  <rect x="360" y="220" width="320" height="156" rx="10" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="520" y="244" text-anchor="middle" fill="#7fd6e0" font-size="16" font-weight="bold">4. Dilation (k=3, p=0, s=1, d=2)</text>
+  <g transform="translate(386, 258)">
+    <rect x="0" y="0" width="100" height="100" fill="#1b1a23" stroke="#9691a5" stroke-width="1"/>
+    <!-- Sampled cells at (0,0),(0,2),(0,4),(2,0),(2,2),(2,4),(4,0),(4,2),(4,4) -->
+    <rect x="0" y="0" width="20" height="20" fill="#c4b2ff" fill-opacity="0.45"/>
+    <rect x="40" y="0" width="20" height="20" fill="#c4b2ff" fill-opacity="0.45"/>
+    <rect x="80" y="0" width="20" height="20" fill="#c4b2ff" fill-opacity="0.45"/>
+    <rect x="0" y="40" width="20" height="20" fill="#c4b2ff" fill-opacity="0.45"/>
+    <rect x="40" y="40" width="20" height="20" fill="#c4b2ff" fill-opacity="0.45"/>
+    <rect x="80" y="40" width="20" height="20" fill="#c4b2ff" fill-opacity="0.45"/>
+    <rect x="0" y="80" width="20" height="20" fill="#c4b2ff" fill-opacity="0.45"/>
+    <rect x="40" y="80" width="20" height="20" fill="#c4b2ff" fill-opacity="0.45"/>
+    <rect x="80" y="80" width="20" height="20" fill="#c4b2ff" fill-opacity="0.45"/>
+    <rect x="0" y="0" width="100" height="100" fill="none" stroke="#c4b2ff" stroke-width="2"/>
+    <path d="M20,0 V100 M40,0 V100 M60,0 V100 M80,0 V100 M0,20 H100 M0,40 H100 M0,60 H100 M0,80 H100" stroke="#4b475c" stroke-width="1"/>
+  </g>
+  <text x="514" y="286" fill="#eeedf3" font-size="15">Output: 1x1</text>
+  <text x="514" y="312" fill="#bebaca" font-size="15">9 weights span</text>
+  <text x="514" y="332" fill="#bebaca" font-size="15">a 5x5 view (kₑ=5).</text>
+</svg>

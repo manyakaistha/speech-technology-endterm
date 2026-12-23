@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" width="700" height="360">
+  <rect width="700" height="360" fill="#1b1a23"/>
+  <defs>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#635e73"/>
+    </marker>
+    <marker id="arr-hi1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c4b2ff"/>
+    </marker>
+    <marker id="arr-hi2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7fd6e0"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="350" y="32" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="17" font-weight="600">Viterbi Trellis for O = (Walk, Shop, Clean)</text>
+
+  <!-- Column headers -->
+  <text x="165" y="68" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="15">t = 1: Walk</text>
+  <text x="370" y="68" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="15">t = 2: Shop</text>
+  <text x="575" y="68" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="15">t = 3: Clean</text>
+
+  <!-- Row labels -->
+  <text x="48" y="138" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="16" font-weight="600">S</text>
+  <text x="48" y="156" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="13">Sunny</text>
+  <text x="48" y="258" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="16" font-weight="600">R</text>
+  <text x="48" y="276" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="13">Rainy</text>
+
+  <!-- Non-winning transitions (dim dashed) -->
+  <!-- t=1 R to t=2 S, R -->
+  <line x1="227" y1="242" x2="306" y2="158" stroke="#635e73" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-dim)"/>
+  <line x1="227" y1="262" x2="306" y2="262" stroke="#635e73" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-dim)"/>
+  <!-- t=2 S to t=3 S -->
+  <line x1="432" y1="142" x2="511" y2="142" stroke="#635e73" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-dim)"/>
+  <!-- t=2 R to t=3 S -->
+  <line x1="432" y1="242" x2="511" y2="158" stroke="#635e73" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-dim)"/>
+
+  <!-- Winning path 1: S -> S -> R (#c4b2ff) -->
+  <line x1="227" y1="142" x2="511" y2="142" opacity="0"/>
+  <line x1="227" y1="142" x2="306" y2="142" stroke="#c4b2ff" stroke-width="3" marker-end="url(#arr-hi1)"/>
+  <line x1="432" y1="158" x2="512" y2="242" stroke="#c4b2ff" stroke-width="3" marker-end="url(#arr-hi1)"/>
+
+  <!-- Winning path 2: S -> R -> R (#7fd6e0) -->
+  <line x1="227" y1="158" x2="307" y2="242" stroke="#7fd6e0" stroke-width="3" marker-end="url(#arr-hi2)"/>
+  <line x1="432" y1="262" x2="511" y2="262" stroke="#7fd6e0" stroke-width="3" marker-end="url(#arr-hi2)"/>
+
+  <!-- Edge score labels with dark pill background for clean legibility -->
+  <rect x="242" y="114" width="50" height="20" rx="4" fill="#1b1a23"/>
+  <text x="267" y="129" text-anchor="middle" fill="#c4b2ff" font-family="sans-serif" font-size="13">0.0864</text>
+
+  <rect x="240" y="191" width="50" height="20" rx="4" fill="#1b1a23"/>
+  <text x="265" y="206" text-anchor="middle" fill="#7fd6e0" font-family="sans-serif" font-size="13">0.0288</text>
+
+  <rect x="444" y="191" width="56" height="20" rx="4" fill="#1b1a23"/>
+  <text x="472" y="206" text-anchor="middle" fill="#c4b2ff" font-family="sans-serif" font-size="13">0.00864</text>
+
+  <rect x="444" y="272" width="56" height="20" rx="4" fill="#1b1a23"/>
+  <text x="472" y="287" text-anchor="middle" fill="#7fd6e0" font-family="sans-serif" font-size="13">0.00864</text>
+
+  <!-- Node boxes (t=1) -->
+  <rect x="103" y="110" width="124" height="64" rx="10" fill="#24222e" stroke="#c4b2ff" stroke-width="2.2"/>
+  <text x="165" y="136" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="15" font-weight="600">γ_S(1)</text>
+  <text x="165" y="159" text-anchor="middle" fill="#c4b2ff" font-family="sans-serif" font-size="16">0.36</text>
+
+  <rect x="103" y="230" width="124" height="64" rx="10" fill="#24222e" stroke="#4b475c" stroke-width="1.6"/>
+  <text x="165" y="256" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="15" font-weight="600">γ_R(1)</text>
+  <text x="165" y="279" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="16">0.04</text>
+
+  <!-- Node boxes (t=2) -->
+  <rect x="308" y="110" width="124" height="64" rx="10" fill="#24222e" stroke="#c4b2ff" stroke-width="2.2"/>
+  <text x="370" y="136" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="15" font-weight="600">γ_S(2)</text>
+  <text x="370" y="159" text-anchor="middle" fill="#c4b2ff" font-family="sans-serif" font-size="16">0.0864</text>
+
+  <rect x="308" y="230" width="124" height="64" rx="10" fill="#24222e" stroke="#7fd6e0" stroke-width="2.2"/>
+  <text x="370" y="256" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="15" font-weight="600">γ_R(2)</text>
+  <text x="370" y="279" text-anchor="middle" fill="#7fd6e0" font-family="sans-serif" font-size="16">0.0288</text>
+
+  <!-- Node boxes (t=3) -->
+  <rect x="513" y="110" width="124" height="64" rx="10" fill="#24222e" stroke="#4b475c" stroke-width="1.6"/>
+  <text x="575" y="136" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="15" font-weight="600">γ_S(3)</text>
+  <text x="575" y="159" text-anchor="middle" fill="#bebaca" font-family="sans-serif" font-size="16">0.006912</text>
+
+  <rect x="513" y="230" width="124" height="64" rx="10" fill="#24222e" stroke="#c4b2ff" stroke-width="2.6"/>
+  <rect x="517" y="234" width="116" height="56" rx="8" fill="none" stroke="#7fd6e0" stroke-width="1.6"/>
+  <text x="575" y="256" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="15" font-weight="600">γ_R(3)</text>
+  <text x="575" y="279" text-anchor="middle" fill="#eeedf3" font-family="sans-serif" font-size="16" font-weight="600">0.00864</text>
+
+  <!-- Legend -->
+  <line x1="94" y1="330" x2="128" y2="330" stroke="#c4b2ff" stroke-width="3"/>
+  <text x="138" y="335" fill="#eeedf3" font-family="sans-serif" font-size="15">Path 1: S -&gt; S -&gt; R (0.00864)</text>
+
+  <line x1="378" y1="330" x2="412" y2="330" stroke="#7fd6e0" stroke-width="3"/>
+  <text x="422" y="335" fill="#eeedf3" font-family="sans-serif" font-size="15">Path 2: S -&gt; R -&gt; R (0.00864)</text>
+</svg>

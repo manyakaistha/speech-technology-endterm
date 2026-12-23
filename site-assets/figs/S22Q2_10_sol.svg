@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280" font-family="sans-serif">
+  <rect x="0" y="0" width="700" height="280" fill="#1b1a23"/>
+  <defs>
+    <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9691a5"/>
+    </marker>
+    <marker id="a4-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c4b2ff"/>
+    </marker>
+    <marker id="a4-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7fd6e0"/>
+    </marker>
+  </defs>
+
+  <text x="350" y="28" text-anchor="middle" fill="#eeedf3" font-size="18" font-weight="bold">Main HMM State-Transition Topologies</text>
+
+  <!-- Panel 1: Ergodic -->
+  <rect x="18" y="44" width="212" height="218" rx="10" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="124" y="68" text-anchor="middle" fill="#c4b2ff" font-size="16" font-weight="bold">Ergodic (Fully Connected)</text>
+  <!-- Self-loops -->
+  <path d="M 60 118 C 40 85, 92 85, 76 118" fill="none" stroke="#9691a5" stroke-width="1.5" marker-end="url(#a4)"/>
+  <path d="M 168 118 C 152 85, 204 85, 184 118" fill="none" stroke="#9691a5" stroke-width="1.5" marker-end="url(#a4)"/>
+  <path d="M 114 214 C 102 246, 148 246, 134 214" fill="none" stroke="#9691a5" stroke-width="1.5" marker-end="url(#a4)"/>
+  <!-- All pairs -->
+  <line x1="90" y1="128" x2="156" y2="128" stroke="#c4b2ff" stroke-width="1.5" marker-end="url(#a4-c)"/>
+  <line x1="156" y1="140" x2="90" y2="140" stroke="#c4b2ff" stroke-width="1.5" marker-end="url(#a4-c)"/>
+  <line x1="82" y1="150" x2="112" y2="184" stroke="#c4b2ff" stroke-width="1.5" marker-end="url(#a4-c)"/>
+  <line x1="106" y1="188" x2="76" y2="154" stroke="#c4b2ff" stroke-width="1.5" marker-end="url(#a4-c)"/>
+  <line x1="166" y1="150" x2="136" y2="184" stroke="#c4b2ff" stroke-width="1.5" marker-end="url(#a4-c)"/>
+  <line x1="142" y1="188" x2="172" y2="154" stroke="#c4b2ff" stroke-width="1.5" marker-end="url(#a4-c)"/>
+  <!-- Nodes -->
+  <circle cx="70" cy="134" r="20" fill="#1b1a23" stroke="#c4b2ff" stroke-width="2"/>
+  <text x="70" y="140" text-anchor="middle" fill="#eeedf3" font-size="15">S1</text>
+  <circle cx="178" cy="134" r="20" fill="#1b1a23" stroke="#c4b2ff" stroke-width="2"/>
+  <text x="178" y="140" text-anchor="middle" fill="#eeedf3" font-size="15">S2</text>
+  <circle cx="124" cy="198" r="20" fill="#1b1a23" stroke="#c4b2ff" stroke-width="2"/>
+  <text x="124" y="204" text-anchor="middle" fill="#eeedf3" font-size="15">S3</text>
+  <text x="124" y="252" text-anchor="middle" fill="#bebaca" font-size="15">Any state -&gt; any state</text>
+
+  <!-- Panel 2: Left-to-Right (Bakis) -->
+  <rect x="244" y="44" width="212" height="218" rx="10" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="350" y="68" text-anchor="middle" fill="#7fd6e0" font-size="16" font-weight="bold">Left-to-Right (Bakis)</text>
+  <!-- Self-loops -->
+  <path d="M 272 138 C 260 100, 304 100, 292 138" fill="none" stroke="#9691a5" stroke-width="1.5" marker-end="url(#a4)"/>
+  <path d="M 340 138 C 328 100, 372 100, 360 138" fill="none" stroke="#9691a5" stroke-width="1.5" marker-end="url(#a4)"/>
+  <path d="M 408 138 C 396 100, 440 100, 428 138" fill="none" stroke="#9691a5" stroke-width="1.5" marker-end="url(#a4)"/>
+  <!-- Forward transitions -->
+  <line x1="302" y1="158" x2="328" y2="158" stroke="#7fd6e0" stroke-width="2" marker-end="url(#a4-t)"/>
+  <line x1="370" y1="158" x2="396" y2="158" stroke="#7fd6e0" stroke-width="2" marker-end="url(#a4-t)"/>
+  <!-- Skip transition S1 -> S3 -->
+  <path d="M 282 178 Q 350 222 414 180" fill="none" stroke="#7fd6e0" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a4-t)"/>
+  <!-- Nodes -->
+  <circle cx="282" cy="158" r="20" fill="#1b1a23" stroke="#7fd6e0" stroke-width="2"/>
+  <text x="282" y="164" text-anchor="middle" fill="#eeedf3" font-size="15">S1</text>
+  <circle cx="350" cy="158" r="20" fill="#1b1a23" stroke="#7fd6e0" stroke-width="2"/>
+  <text x="350" y="164" text-anchor="middle" fill="#eeedf3" font-size="15">S2</text>
+  <circle cx="418" cy="158" r="20" fill="#1b1a23" stroke="#7fd6e0" stroke-width="2"/>
+  <text x="418" y="164" text-anchor="middle" fill="#eeedf3" font-size="15">S3</text>
+  <text x="350" y="226" text-anchor="middle" fill="#bebaca" font-size="15">Optional skip</text>
+  <text x="350" y="252" text-anchor="middle" fill="#bebaca" font-size="15">Forward only (speech)</text>
+
+  <!-- Panel 3: Parallel Left-to-Right -->
+  <rect x="470" y="44" width="212" height="218" rx="10" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="576" y="68" text-anchor="middle" fill="#c4b2ff" font-size="16" font-weight="bold">Parallel Left-to-Right</text>
+  <!-- Paths -->
+  <line x1="518" y1="146" x2="554" y2="118" stroke="#c4b2ff" stroke-width="1.8" marker-end="url(#a4-c)"/>
+  <line x1="598" y1="118" x2="634" y2="146" stroke="#c4b2ff" stroke-width="1.8" marker-end="url(#a4-c)"/>
+  <line x1="518" y1="168" x2="554" y2="194" stroke="#7fd6e0" stroke-width="1.8" marker-end="url(#a4-t)"/>
+  <line x1="598" y1="194" x2="634" y2="168" stroke="#7fd6e0" stroke-width="1.8" marker-end="url(#a4-t)"/>
+  <!-- Nodes -->
+  <circle cx="502" cy="157" r="20" fill="#1b1a23" stroke="#9691a5" stroke-width="2"/>
+  <text x="502" y="163" text-anchor="middle" fill="#eeedf3" font-size="15">S1</text>
+  <circle cx="576" cy="112" r="20" fill="#1b1a23" stroke="#c4b2ff" stroke-width="2"/>
+  <text x="576" y="118" text-anchor="middle" fill="#eeedf3" font-size="15">S2a</text>
+  <circle cx="576" cy="200" r="20" fill="#1b1a23" stroke="#7fd6e0" stroke-width="2"/>
+  <text x="576" y="206" text-anchor="middle" fill="#eeedf3" font-size="15">S2b</text>
+  <circle cx="650" cy="157" r="20" fill="#1b1a23" stroke="#9691a5" stroke-width="2"/>
+  <text x="650" y="163" text-anchor="middle" fill="#eeedf3" font-size="15">S3</text>
+  <text x="576" y="252" text-anchor="middle" fill="#bebaca" font-size="15">Pronunciation variants</text>
+</svg>

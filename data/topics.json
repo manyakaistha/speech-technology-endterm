@@ -1,0 +1,22 @@
+{
+ "tiers": {"A": "Must know", "B": "Should know", "C": "Groundwork"},
+ "parts": ["Sound", "The classic recogniser", "Neural networks", "Modern speech systems"],
+ "topics": [
+  {"id": "signal", "part": 0, "tier": "C", "name": "Sound as numbers", "short": "Sound as numbers", "blurb": "Waves, frequency, sampling, the Nyquist limit, frames and what a system does to a signal"},
+  {"id": "speech", "part": 0, "tier": "C", "name": "How people make and hear speech", "short": "Making and hearing speech", "blurb": "Source and filter, voiced sounds and fricatives, pitch, formants, phonemes and the inner ear"},
+  {"id": "features", "part": 0, "tier": "C", "name": "Spectrograms and MFCCs", "short": "Spectrograms and MFCCs", "blurb": "The short-time Fourier transform, the window trade-off, the mel scale and MFCC steps"},
+  {"id": "gmm", "part": 1, "tier": "C", "name": "K-means, Gaussians and GMMs", "short": "K-means and GMMs", "blurb": "Clustering by hand, LBG, the bell curve, mixtures and the EM algorithm"},
+  {"id": "hmm", "part": 1, "tier": "B", "name": "Hidden Markov models", "short": "Hidden Markov models", "blurb": "States and probabilities, the forward sum and the Viterbi best path by hand"},
+  {"id": "asr", "part": 1, "tier": "B", "name": "Building a classic speech recogniser", "short": "Classic recogniser", "blurb": "Acoustic model, lexicon, bigrams, triphones and word error rate"},
+  {"id": "nets", "part": 2, "tier": "B", "name": "Neural network basics", "short": "Neural network basics", "blurb": "Perceptrons, activations and their slopes, softmax, loss and backpropagation"},
+  {"id": "cnn", "part": 2, "tier": "A", "name": "CNNs for speech", "short": "CNNs for speech", "blurb": "Filters, output length with padding, stride and dilation, and receptive field"},
+  {"id": "rnn", "part": 2, "tier": "B", "name": "RNNs, LSTMs and attention", "short": "RNNs, LSTMs, attention", "blurb": "Memory over time, vanishing gradients, gates, encoder-decoder and why attention was added"},
+  {"id": "transformers", "part": 2, "tier": "A", "name": "Transformers", "short": "Transformers", "blurb": "Query, key and value by hand, many heads, cross-attention, positions and the block diagram"},
+  {"id": "embeddings", "part": 2, "tier": "B", "name": "Word vectors: Word2Vec to BERT", "short": "Word2Vec to BERT", "blurb": "Fixed and contextual vectors, unseen words, masked language modelling"},
+  {"id": "e2e", "part": 3, "tier": "A", "name": "End-to-end recognition: CTC and RNN-T", "short": "CTC and RNN-T", "blurb": "Blanks and collapsing, summing over paths, the transducer lattice, the joiner and WER"},
+  {"id": "ssl", "part": 3, "tier": "A", "name": "Learning from unlabelled audio", "short": "wav2vec 2.0 and HuBERT", "blurb": "Self-supervised learning, wav2vec, HuBERT, the SUPERB test and fine-tuning"},
+  {"id": "codecs", "part": 3, "tier": "A", "name": "Codecs, speech tokens and speech LLMs", "short": "Codecs and speech tokens", "blurb": "Vector quantisation, residual codebooks, CELP, token counts and models that listen"},
+  {"id": "tts", "part": 3, "tier": "B", "name": "Text to speech", "short": "Text to speech", "blurb": "From letters to mel frames to a waveform, and how FastSpeech makes it parallel"},
+  {"id": "speaker", "part": 3, "tier": "A", "name": "Who is speaking?", "short": "Who is speaking?", "blurb": "Speaker embeddings, x-vectors, verification errors, diarization and overlapping voices"}
+ ]
+}

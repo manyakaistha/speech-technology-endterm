@@ -1,0 +1,564 @@
+{
+ "S22": {
+  "1": [
+   "gmm",
+   "gmm-loglik"
+  ],
+  "2": [
+   "hmm",
+   "hmm-params"
+  ],
+  "3": [
+   "nets",
+   "activation-derivative"
+  ],
+  "4": [
+   "rnn",
+   "rnn-gradients"
+  ],
+  "5": [
+   "rnn",
+   "lstm-gates"
+  ],
+  "6": [
+   "transformers",
+   "parallel"
+  ],
+  "7": [
+   "gmm",
+   "bayes"
+  ],
+  "8": [
+   "hmm",
+   "viterbi-step"
+  ],
+  "9": [
+   "rnn",
+   "lstm-diagram"
+  ],
+  "10": [
+   "nets",
+   "valid-activation"
+  ],
+  "11": [
+   "nets",
+   "local-minima"
+  ],
+  "12": [
+   "embeddings",
+   "crosslingual-w2v"
+  ],
+  "13": [
+   "rnn",
+   "encdec-attention"
+  ],
+  "14": [
+   "rnn",
+   "attention-coverage"
+  ],
+  "15": [
+   "transformers",
+   "block-diagram"
+  ],
+  "16": [
+   "hmm",
+   "viterbi-weather"
+  ],
+  "17": [
+   "embeddings",
+   "bert-vs-w2v"
+  ]
+ },
+ "J23": {
+  "9": [
+   "cnn",
+   "cnn-overview"
+  ],
+  "10": [
+   "nets",
+   "valid-activation"
+  ],
+  "12": [
+   "asr",
+   "ngram-explain"
+  ],
+  "14": [
+   "e2e",
+   "ctc-explain"
+  ],
+  "15": [
+   "rnn",
+   "attention-compare"
+  ],
+  "16": [
+   "hmm",
+   "viterbi-weather"
+  ]
+ },
+ "D23F": {
+  "1": [
+   "hmm",
+   "forward-purpose"
+  ],
+  "2": [
+   "transformers",
+   "parallel"
+  ],
+  "4": [
+   "speaker",
+   "diarization-what"
+  ],
+  "5": [
+   "nets",
+   "local-minima"
+  ],
+  "6": [
+   "cnn",
+   "cnn-terms"
+  ],
+  "7": [
+   "speaker",
+   "pit"
+  ],
+  "8": [
+   "e2e",
+   "asr-pipeline"
+  ],
+  "9": [
+   "speaker",
+   "xvector"
+  ]
+ },
+ "D23A": {
+  "1": [
+   "asr",
+   "triphone-count"
+  ],
+  "3": [
+   "nets",
+   "activation-why"
+  ],
+  "5": [
+   "nets",
+   "valid-activation"
+  ],
+  "6": [
+   "transformers",
+   "positional"
+  ],
+  "7": [
+   "asr",
+   "hmm-gmm-roles"
+  ],
+  "8": [
+   "speaker",
+   "diarization-embed"
+  ],
+  "9": [
+   "tts",
+   "fastspeech"
+  ],
+  "10": [
+   "transformers",
+   "multihead"
+  ]
+ },
+ "M25": {
+  "1": [
+   "ssl",
+   "ssl-why"
+  ],
+  "2": [
+   "asr",
+   "wer"
+  ],
+  "3": [
+   "rnn",
+   "captioning"
+  ],
+  "4": [
+   "speaker",
+   "sv-fail"
+  ],
+  "5": [
+   "transformers",
+   "shared-weights"
+  ],
+  "6": [
+   "transformers",
+   "cross-attention"
+  ],
+  "7": [
+   "rnn",
+   "attention-why"
+  ],
+  "8": [
+   "embeddings",
+   "oov"
+  ],
+  "9": [
+   "cnn",
+   "output-size"
+  ],
+  "10": [
+   "embeddings",
+   "mlm-count"
+  ],
+  "11": [
+   "cnn",
+   "receptive-field"
+  ],
+  "12": [
+   "transformers",
+   "attention-by-hand"
+  ]
+ },
+ "J26": {
+  "3": [
+   "signal",
+   "samples-per-frame"
+  ],
+  "4": [
+   "ssl",
+   "hubert-targets"
+  ],
+  "5": [
+   "codecs",
+   "dedup"
+  ],
+  "6": [
+   "codecs",
+   "rvq-codewords"
+  ],
+  "7": [
+   "codecs",
+   "token-count"
+  ],
+  "8": [
+   "asr",
+   "wer"
+  ],
+  "9": [
+   "codecs",
+   "celp"
+  ],
+  "10": [
+   "codecs",
+   "rvq-size"
+  ],
+  "12": [
+   "ssl",
+   "predict-next"
+  ],
+  "13": [
+   "e2e",
+   "rnnt-joiner"
+  ],
+  "14": [
+   "codecs",
+   "what-text-loses"
+  ],
+  "15": [
+   "ssl",
+   "superb"
+  ],
+  "16": [
+   "ssl",
+   "w2v1-vs-2"
+  ],
+  "17": [
+   "codecs",
+   "kmeans-vocab"
+  ],
+  "18": [
+   "codecs",
+   "vq-by-hand"
+  ],
+  "19": [
+   "codecs",
+   "speechllm"
+  ],
+  "20": [
+   "cnn",
+   "conv-1d"
+  ]
+ },
+ "S22Q1": {
+  "1": [
+   "gmm",
+   "kmeans-facts"
+  ],
+  "3": [
+   "gmm",
+   "kmeans-facts"
+  ],
+  "2": [
+   "gmm",
+   "gaussian-facts"
+  ],
+  "11": [
+   "gmm",
+   "gaussian-facts"
+  ],
+  "12": [
+   "gmm",
+   "gaussian-facts"
+  ],
+  "4": [
+   "gmm",
+   "kmeans-vs-gmm"
+  ],
+  "5": [
+   "gmm",
+   "em-step"
+  ],
+  "6": [
+   "hmm",
+   "markov-forecast"
+  ],
+  "7": [
+   "gmm",
+   "kmeans-vs-lbg"
+  ],
+  "8": [
+   "signal",
+   "nyquist"
+  ],
+  "9": [
+   "signal",
+   "system-props"
+  ],
+  "10": [
+   "signal",
+   "basis"
+  ],
+  "13": [
+   "speech",
+   "pitch"
+  ]
+ },
+ "S22Q2": {
+  "1": [
+   "nets",
+   "perceptron"
+  ],
+  "2": [
+   "nets",
+   "linear-sep"
+  ],
+  "3": [
+   "nets",
+   "mlp-logic"
+  ],
+  "4": [
+   "nets",
+   "sigmoid-derivative"
+  ],
+  "5": [
+   "e2e",
+   "ctc-collapse"
+  ],
+  "6": [
+   "e2e",
+   "ctc-uses"
+  ],
+  "7": [
+   "asr",
+   "ngram-count"
+  ],
+  "8": [
+   "hmm",
+   "markov-vs-hmm"
+  ],
+  "10": [
+   "hmm",
+   "hmm-types"
+  ]
+ },
+ "D23Q2": {
+  "1": [
+   "asr",
+   "ngram-context"
+  ],
+  "2": [
+   "asr",
+   "bigram-sentence"
+  ],
+  "3": [
+   "e2e",
+   "ctc-explain"
+  ],
+  "4": [
+   "hmm",
+   "viterbi-weather"
+  ],
+  "5": [
+   "nets",
+   "mlp-logic"
+  ],
+  "6": [
+   "nets",
+   "sigmoid-derivative"
+  ],
+  "8": [
+   "nets",
+   "hard-threshold"
+  ]
+ },
+ "M25Q1": {
+  "1": [
+   "features",
+   "stft-why"
+  ],
+  "2": [
+   "speech",
+   "voiced"
+  ],
+  "3": [
+   "signal",
+   "nyquist"
+  ],
+  "4": [
+   "features",
+   "mfcc-role"
+  ],
+  "5": [
+   "signal",
+   "system-props"
+  ],
+  "6": [
+   "gmm",
+   "kmeans-by-hand"
+  ],
+  "7": [
+   "gmm",
+   "lbg"
+  ],
+  "8": [
+   "gmm",
+   "gmm-by-hand"
+  ],
+  "9": [
+   "hmm",
+   "pos-tagging"
+  ]
+ },
+ "M25Q2": {
+  "1": [
+   "asr",
+   "hmm-gmm-roles"
+  ],
+  "2": [
+   "asr",
+   "lexicon"
+  ],
+  "3": [
+   "nets",
+   "activation-why"
+  ],
+  "4": [
+   "nets",
+   "loss-choice"
+  ],
+  "5": [
+   "nets",
+   "sigmoid-by-hand"
+  ],
+  "6": [
+   "nets",
+   "softmax-ce"
+  ],
+  "7": [
+   "features",
+   "mfcc-steps"
+  ],
+  "8": [
+   "asr",
+   "triphone-states"
+  ],
+  "9": [
+   "e2e",
+   "ctc-by-hand"
+  ]
+ },
+ "J26Q1": {
+  "2": [
+   "speech",
+   "fricative"
+  ],
+  "4": [
+   "speech",
+   "basilar"
+  ],
+  "6": [
+   "signal",
+   "nyquist"
+  ],
+  "7": [
+   "features",
+   "window-tradeoff"
+  ],
+  "9": [
+   "hmm",
+   "viterbi-2state"
+  ]
+ },
+ "J26Q2": {
+  "1": [
+   "hmm",
+   "hmm-continuous"
+  ],
+  "2": [
+   "hmm",
+   "self-loops"
+  ],
+  "3": [
+   "e2e",
+   "monotonic"
+  ],
+  "9": [
+   "e2e",
+   "monotonic"
+  ],
+  "4": [
+   "e2e",
+   "rnnt-predictor"
+  ],
+  "5": [
+   "ssl",
+   "finetune-ctc"
+  ],
+  "6": [
+   "e2e",
+   "ctc-facts"
+  ],
+  "7": [
+   "cnn",
+   "downsample"
+  ],
+  "8": [
+   "e2e",
+   "rnnt-blank"
+  ],
+  "10": [
+   "nets",
+   "ce-loss"
+  ],
+  "11": [
+   "e2e",
+   "wer-compare"
+  ],
+  "12": [
+   "asr",
+   "bigram-sentence"
+  ],
+  "13": [
+   "e2e",
+   "rnnt-paths"
+  ],
+  "14": [
+   "e2e",
+   "ctc-by-hand"
+  ]
+ }
+}

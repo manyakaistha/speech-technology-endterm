@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 346" width="700" height="346" font-family="sans-serif">
+  <rect x="0" y="0" width="700" height="346" fill="#1b1a23"/>
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9691a5"/>
+    </marker>
+    <marker id="a2-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c4b2ff"/>
+    </marker>
+  </defs>
+
+  <text x="350" y="30" text-anchor="middle" fill="#eeedf3" font-size="18" font-weight="bold">End-to-End Hybrid CTC/Attention Transformer ASR Pipeline</text>
+
+  <!-- Row 1: Front-end -->
+  <rect x="24" y="54" width="136" height="58" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="92" y="79" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">Raw WAV</text>
+  <text x="92" y="99" text-anchor="middle" fill="#bebaca" font-size="15">16 kHz mono</text>
+
+  <line x1="160" y1="83" x2="188" y2="83" stroke="#9691a5" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="190" y="54" width="150" height="58" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="265" y="79" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">Frame + Window</text>
+  <text x="265" y="99" text-anchor="middle" fill="#bebaca" font-size="15">25 ms / 10 ms hop</text>
+
+  <line x1="340" y1="83" x2="368" y2="83" stroke="#9691a5" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="370" y="54" width="150" height="58" rx="8" fill="#24222e" stroke="#7fd6e0" stroke-width="1.5"/>
+  <text x="445" y="79" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">STFT + Log-Mel</text>
+  <text x="445" y="99" text-anchor="middle" fill="#bebaca" font-size="15">CMVN + SpecAug</text>
+
+  <line x1="520" y1="83" x2="548" y2="83" stroke="#9691a5" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="550" y="54" width="126" height="58" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="613" y="79" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">Conv + PE</text>
+  <text x="613" y="99" text-anchor="middle" fill="#bebaca" font-size="15">4x subsample</text>
+
+  <!-- Connector down to Row 2 -->
+  <path d="M 613 112 L 613 136 L 114 136 L 114 156" fill="none" stroke="#9691a5" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- Row 2: Encoder -> Branches -->
+  <rect x="24" y="158" width="180" height="68" rx="8" fill="#24222e" stroke="#c4b2ff" stroke-width="2"/>
+  <text x="114" y="185" text-anchor="middle" fill="#c4b2ff" font-size="15" font-weight="bold">Transformer Encoder</text>
+  <text x="114" y="207" text-anchor="middle" fill="#bebaca" font-size="15">N x (MHSA + FFN)</text>
+
+  <!-- Upper branch: CTC -->
+  <path d="M 204 176 L 246 176 L 246 168 L 268 168" fill="none" stroke="#7fd6e0" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="270" y="144" width="174" height="48" rx="8" fill="#24222e" stroke="#7fd6e0" stroke-width="1.8"/>
+  <text x="357" y="173" text-anchor="middle" fill="#7fd6e0" font-size="15" font-weight="bold">CTC Head + Loss</text>
+
+  <!-- Lower branch: Decoder -->
+  <path d="M 204 208 L 246 208 L 246 226 L 268 226" fill="none" stroke="#c4b2ff" stroke-width="2" marker-end="url(#a2-hi)"/>
+  <rect x="270" y="202" width="174" height="52" rx="8" fill="#24222e" stroke="#c4b2ff" stroke-width="1.8"/>
+  <text x="357" y="224" text-anchor="middle" fill="#c4b2ff" font-size="15" font-weight="bold">Transformer Decoder</text>
+  <text x="357" y="244" text-anchor="middle" fill="#bebaca" font-size="15">Masked + Cross-Attn</text>
+
+  <!-- Merge to Decoding & WER -->
+  <path d="M 444 168 L 474 168 L 474 188 L 496 188" fill="none" stroke="#7fd6e0" stroke-width="2" marker-end="url(#a2)"/>
+  <path d="M 444 228 L 474 228 L 474 202 L 496 202" fill="none" stroke="#c4b2ff" stroke-width="2" marker-end="url(#a2-hi)"/>
+
+  <rect x="498" y="160" width="178" height="72" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
+  <text x="587" y="185" text-anchor="middle" fill="#eeedf3" font-size="15" font-weight="bold">Joint Beam Search</text>
+  <text x="587" y="205" text-anchor="middle" fill="#bebaca" font-size="15">(+ optional LM)</text>
+  <text x="587" y="223" text-anchor="middle" fill="#7fd6e0" font-size="15">Text -&gt; WER / CER</text>
+
+  <!-- Footer bar: Training note -->
+  <rect x="24" y="268" width="652" height="58" rx="6" fill="#24222e" stroke="#4b475c" stroke-width="1"/>
+  <text x="350" y="292" text-anchor="middle" fill="#eeedf3" font-size="15">Training loss: L = lambda * L_CTC + (1 - lambda) * L_att</text>
+  <text x="350" y="314" text-anchor="middle" fill="#bebaca" font-size="15">Target tokens: characters or BPE subwords + &lt;blank&gt;, &lt;sos&gt;, &lt;eos&gt;</text>
+</svg>
