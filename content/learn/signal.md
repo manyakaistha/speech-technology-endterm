@@ -58,7 +58,7 @@ $$T = \frac{1}{f} \qquad \text{and} \qquad f = \frac{1}{T}$$
   <text x="508" y="33" fill="#eeedf3" font-family="inherit" font-size="15">&#966; = 0</text>
   <line x1="564" y1="28" x2="594" y2="28" stroke="#7fd6e0" stroke-width="2" stroke-dasharray="7 5"/>
   <text x="602" y="33" fill="#7fd6e0" font-family="inherit" font-size="15">&#966; = &#960;/2</text>
-</svg><figcaption>A 250 Hz sine wave (solid) repeats every 4 ms with peak height A. Adding a phase shift of &#960;/2 (dashed) moves the same wave earlier by 1 ms, one quarter of a period.</figcaption></figure>
+</svg><figcaption>A 250 Hz sine wave (solid) repeats every 4 ms with peak height $A$. Adding a phase shift of $\pi/2$ (dashed) moves the same wave earlier by 1 ms, one quarter of a period.</figcaption></figure>
 
 **A worked example.** Take $x(t) = 0.8 \sin(2\pi \cdot 250\, t)$. Here $A = 0.8$ and $f = 250\text{ Hz}$. One cycle lasts:
 
@@ -147,19 +147,19 @@ $$x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X[k]\, e^{+j\, 2\pi k n / N}.$$
 
 **A worked example.** Compute the 4-point DFT ($N = 4$) of $x = [1, 2, 0, -1]$ by hand. Here $2\pi / N = \pi/2$, so the angle is $-j \frac{\pi}{2} k n$.
 
-- **Bin $k = 0$** (weights $1, 1, 1, 1$):
+- **Bin** $k = 0$ (weights $1, 1, 1, 1$):
   $$X[0] = 1(1) + 2(1) + 0(1) + (-1)(1) = 2.$$
   Magnitude $\lvert X[0] \rvert = 2$, angle $0^\circ$. Notice $X[0]$ is just the sum of all samples (4 times the average $0.5$).
 
-- **Bin $k = 1$** (angles $0, -\pi/2, -\pi, -3\pi/2$, so weights $1, -j, -1, +j$):
+- **Bin** $k = 1$ (angles $0, -\pi/2, -\pi, -3\pi/2$, so weights $1, -j, -1, +j$):
   $$X[1] = 1(1) + 2(-j) + 0(-1) + (-1)(j) = 1 - 3j.$$
   Magnitude $\lvert X[1] \rvert = \sqrt{1^2 + (-3)^2} = \sqrt{10} \approx 3.162$. Angle $\text{atan2}(-3, 1) \approx -71.57^\circ$.
 
-- **Bin $k = 2$** (weights $1, -1, 1, -1$):
+- **Bin** $k = 2$ (weights $1, -1, 1, -1$):
   $$X[2] = 1(1) + 2(-1) + 0(1) + (-1)(-1) = 1 - 2 + 0 + 1 = 0.$$
   Magnitude $0$. This signal has zero energy at the alternating $+1, -1, +1, -1$ frequency.
 
-- **Bin $k = 3$** (angles $0, -3\pi/2, -3\pi, -9\pi/2$, which wrap to weights $1, +j, -1, -j$):
+- **Bin** $k = 3$ (angles $0, -3\pi/2, -3\pi, -9\pi/2$, which wrap to weights $1, +j, -1, -j$):
   $$X[3] = 1(1) + 2(j) + 0(-1) + (-1)(-j) = 1 + 3j.$$
   Magnitude $\sqrt{10} \approx 3.162$, angle $+71.57^\circ$.
 
@@ -285,7 +285,7 @@ $$f_s - f_{\max} \ge f_{\max} \implies f_s \ge 2 f_{\max}.$$
   <text x="350" y="332" fill="#eeedf3" font-family="inherit" font-size="15" text-anchor="middle">0</text>
   <text x="472" y="332" fill="#7fd6e0" font-family="inherit" font-size="15" text-anchor="middle">+f_s</text>
   <text x="350" y="362" fill="#bebaca" font-family="inherit" font-size="15" text-anchor="middle">frequency axis (original spectrum in purple, shifted copies in teal)</text>
-</svg><figcaption>Sampling copies the original spectrum every f_s Hz. When f_s exceeds 2 f_max, an ideal low-pass filter recovers the centre copy cleanly. When f_s falls below 2 f_max, the copies collide and cannot be pulled apart again.</figcaption></figure>
+</svg><figcaption>Sampling copies the original spectrum every $f_s\text{ Hz}$. When $f_s$ exceeds $2 f_{\max}$, an ideal low-pass filter recovers the centre copy cleanly. When $f_s$ falls below $2 f_{\max}$, the copies collide and cannot be pulled apart again.</figcaption></figure>
 
 Two names sound nearly identical, so keep them locked apart:
 - **Nyquist rate** $= 2 f_{\max}$: a property of the **signal**. It is the minimum sampling rate you need to capture a signal whose highest frequency is $f_{\max}$.
@@ -353,7 +353,7 @@ The Nyquist frequency is $800 / 2 = 400\text{ Hz}$, so $650\text{ Hz}$ aliases. 
   <line x1="659" y1="134.0" x2="669" y2="134.0" stroke="#bebaca" stroke-width="1.5"/>
   <line x1="659" y1="158.0" x2="669" y2="158.0" stroke="#bebaca" stroke-width="1.5"/>
   <text x="675" y="151.0" fill="#eeedf3" font-family="inherit" font-size="15">&#916;</text>
-</svg><figcaption>Turning a continuous wave into digital numbers rounds on two axes at once. Sampling picks measurements every T_s seconds, and 3-bit quantisation snaps each height to the nearest of 8 levels spaced by &#916;. The gap between a hollow dot and its filled dot is the quantisation error.</figcaption></figure>
+</svg><figcaption>Turning a continuous wave into digital numbers rounds on two axes at once. Sampling picks measurements every $T_s$ seconds, and 3-bit quantisation snaps each height to the nearest of 8 levels spaced by $\Delta$. The gap between a hollow dot and its filled dot is the quantisation error.</figcaption></figure>
 
 **The mechanism.** A uniform **quantiser** with **bit depth** $B$ bits per sample has:
 
@@ -448,7 +448,7 @@ Levels: $L = 2^4 = 16$. Step size: $\Delta = 2 / 16 = 0.125$. Worst-case roundin
   <text x="548" y="131" fill="#eeedf3" font-family="inherit" font-size="18" text-anchor="middle">=</text>
   <text x="582" y="114" fill="#eeedf3" font-family="inherit" font-size="15">Match: TI</text>
   <text x="582" y="140" fill="#f39a89" font-family="inherit" font-size="15">Differ: TV</text>
-</svg><figcaption>To test time-invariance, compare delaying the input before the system (top) with delaying the output after the system (bottom). They match for every input and shift n&#8320; only when the system is time-invariant (TI).</figcaption></figure>
+</svg><figcaption>To test time-invariance, compare delaying the input before the system (top) with delaying the output after the system (bottom). They match for every input and shift $n_0$ only when the system is time-invariant (TI).</figcaption></figure>
 
 3. **Causal:**
    The output $y[n]$ at index $n$ depends only on present and past inputs ($x[k]$ for $k \le n$), never on future inputs ($k > n$).
@@ -459,32 +459,32 @@ Levels: $L = 2^4 = 16$. Step size: $\Delta = 2 / 16 = 0.125$. Worst-case roundin
 
 **Six worked examples (testing every common trap):**
 
-1. **$y[n] = 3x[n] - 2x[n-1]$**
+1. $y[n] = 3x[n] - 2x[n-1]$
    - *Linear:* $T\{ax_1 + bx_2\} = 3(ax_1[n]+bx_2[n]) - 2(ax_1[n-1]+bx_2[n-1]) = a(3x_1[n]-2x_1[n-1]) + b(3x_2[n]-2x_2[n-1]) = ay_1[n] + by_2[n]$. **Linear.**
    - *Time-invariance:* Branch 1 gives $3x[n-n_0] - 2x[n-n_0-1]$. Branch 2 replaces every $n$ in $y[n]$ with $n-n_0$, giving $3x[n-n_0] - 2x[(n-n_0)-1] = 3x[n-n_0] - 2x[n-n_0-1]$. Identical. **Time-invariant.**
    - *Causality:* Uses $x[n]$ (present) and $x[n-1]$ (past). No future input. **Causal.**
 
-2. **$y[n] = x[n] + 5$**
+2. $y[n] = x[n] + 5$
    - *Linear:* Zero input gives $y[n] = 0 + 5 = 5 \ne 0$. (Formally, $T\{ax_1+bx_2\} = ax_1[n]+bx_2[n]+5$, while $ay_1[n]+by_2[n] = ax_1[n]+bx_2[n]+5(a+b)$; these differ whenever $a + b \ne 1$.) **Non-linear** (it is *affine*, not linear).
    - *Time-invariance:* Branch 1 gives $x[n-n_0] + 5$. Branch 2 gives $x[n-n_0] + 5$. Identical. **Time-invariant.**
    - *Causality:* Uses only $x[n]$. **Causal** (memoryless).
 
-3. **$y[n] = \lvert x[n] \rvert$**
+3. $y[n] = \lvert x[n] \rvert$
    - *Linear:* Zero input gives $0$, so the zero test does not catch it. Check scaling with $a = -2$ and $x[n] = 1$: $T\{-2 \cdot 1\} = \lvert -2 \rvert = 2$, whereas $-2 T\{1\} = -2 \lvert 1 \rvert = -2$. Since $2 \ne -2$, it is **non-linear**.
    - *Time-invariance:* Branch 1 gives $\lvert x[n-n_0] \rvert$. Branch 2 gives $\lvert x[n-n_0] \rvert$. **Time-invariant.**
    - *Causality:* Uses only $x[n]$. **Causal** (memoryless).
 
-4. **$y[n] = \cos(n)\, x[n]$**
+4. $y[n] = \cos(n)\, x[n]$
    - *Linear:* $T\{ax_1+bx_2\} = \cos(n)(ax_1[n]+bx_2[n]) = a\cos(n)x_1[n] + b\cos(n)x_2[n] = ay_1[n] + by_2[n]$. **Linear.**
    - *Time-invariance:* Branch 1 replaces $x$ with shifted $x_d[n] = x[n-n_0]$, leaving the multiplier $\cos(n)$ untouched: $y_1[n] = \cos(n)\, x[n-n_0]$. Branch 2 replaces **every** $n$ in $y[n]$ with $n-n_0$: $y[n-n_0] = \cos(n-n_0)\, x[n-n_0]$. Since $\cos(n) \ne \cos(n-n_0)$ in general, it is **time-variant**.
    - *Causality:* Uses only the current sample $x[n]$ multiplied by a known time weight. **Causal** (memoryless).
 
-5. **$y[n] = \tfrac{1}{2}(x[n] + x[n+1])$**
+5. $y[n] = \tfrac{1}{2}(x[n] + x[n+1])$
    - *Linear:* $\tfrac{1}{2}(ax_1[n]+bx_2[n]+ax_1[n+1]+bx_2[n+1]) = ay_1[n] + by_2[n]$. **Linear.**
    - *Time-invariance:* Both branches give $\tfrac{1}{2}(x[n-n_0] + x[n-n_0+1])$. **Time-invariant.**
    - *Causality:* To compute $y[n]$ right now, you need $x[n+1]$ (one step in the future). **Non-causal**.
 
-6. **$y[n] = x[3n]$** (keeping every third sample, called downsampling)
+6. $y[n] = x[3n]$ (keeping every third sample, called downsampling)
    - *Linear:* $T\{ax_1+bx_2\} = ax_1[3n] + bx_2[3n] = ay_1[n] + by_2[n]$. **Linear.**
    - *Time-invariance:* Branch 1 forms $x_d[n] = x[n-n_0]$ first, then evaluates at index $3n$: $y_1[n] = x_d[3n] = x[3n - n_0]$. Branch 2 takes $y[n] = x[3n]$ and replaces $n$ with $n - n_0$: $y[n-n_0] = x[3(n-n_0)] = x[3n - 3n_0]$. Since $3n - n_0 \ne 3n - 3n_0$ for $n_0 \ne 0$, it is **time-variant**.
    - *Causality:* At $n = 1$, $y[1] = x[3]$, which needs a future sample ($3 > 1$). At $n = -1$, $y[-1] = x[-3]$, which needs a past sample ($-3 < -1$). **Non-causal**.
@@ -579,7 +579,7 @@ This summary covers six end-term papers and seven quiz papers. Only 1 of 50 mark
 **Nyquist minimum sampling rate (2 marks)**
 
 1. **State the Nyquist-Shannon condition in symbols and words:** to avoid aliasing of a bandlimited signal with highest frequency $f_{\max}$, you must sample at $f_s \ge 2 f_{\max}$ (add one line explaining that spectral copies spaced by $f_s$ then stay separate and do not overlap).
-2. **Identify $f_{\max}$** from the question (for example, the low-pass filter cut-off frequency).
+2. **Identify** $f_{\max}$ from the question (for example, the low-pass filter cut-off frequency).
 3. **Substitute and compute** $f_{s,\min} = 2 f_{\max}$ with the correct units (Hz or kHz).
 4. **Optional one-line bonus precision:** mention that strict texts write $f_s > 2 f_{\max}$ to avoid sampling a sine at $f_{\max}$ purely on its zero crossings, and practical systems sample slightly faster for filter roll-off.
 
@@ -587,10 +587,10 @@ This summary covers six end-term papers and seven quiz papers. Only 1 of 50 mark
 
 - **Forgetting ms-to-seconds conversion:** Wrong: $16{,}000 \times 25 = 400{,}000$ samples. Right: $25\text{ ms} = 0.025\text{ s}$, so $16{,}000 \times 0.025 = 400$ samples.
 - **Swapping Nyquist rate and Nyquist frequency:** Wrong: "the Nyquist frequency is $2f_{\max}$." Right: the **Nyquist rate** is $2f_{\max}$ (minimum safe $f_s$ for a signal), while the **Nyquist frequency** is $f_s / 2$ (highest safe frequency for a given recorder).
-- **Calling $y[n] = mx[n] + c$ linear when $c \ne 0$:** Wrong: "it is a straight line, so it is linear." Right: in signal processing it is **affine** and **non-linear**, because $x[n] = 0$ outputs $c \ne 0$.
-- **Forgetting to shift standalone $n$ in time-invariance tests:** Wrong: for $y[n] = \cos(n)\,x[n]$, writing $y[n-n_0] = \cos(n)\,x[n-n_0]$. Right: replace every $n$, giving $y[n-n_0] = \cos(n-n_0)\,x[n-n_0] \ne \cos(n)\,x[n-n_0]$ (time-variant).
-- **Confusing $x[kn - n_0]$ with $x[k(n - n_0)]$:** Wrong: saying $y[n] = x[3n]$ is time-invariant. Right: shifting input first gives $x[3n - n_0]$; shifting output second gives $x[3n - 3n_0]$ (time-variant).
-- **Confusing sampling rate $f_s$ with signal frequency $f$:** Wrong: saying a $16\text{ kHz}$ recording contains a single $16\text{ kHz}$ tone. Right: $16\text{ kHz}$ means $16{,}000$ measurements per second, capturing signal frequencies below $8\text{ kHz}$.
+- **Calling** $y[n] = mx[n] + c$ **linear when** $c \ne 0$: Wrong: "it is a straight line, so it is linear." Right: in signal processing it is **affine** and **non-linear**, because $x[n] = 0$ outputs $c \ne 0$.
+- **Forgetting to shift standalone** $n$ **in time-invariance tests:** Wrong: for $y[n] = \cos(n)\,x[n]$, writing $y[n-n_0] = \cos(n)\,x[n-n_0]$. Right: replace every $n$, giving $y[n-n_0] = \cos(n-n_0)\,x[n-n_0] \ne \cos(n)\,x[n-n_0]$ (time-variant).
+- **Confusing** $x[kn - n_0]$ **with** $x[k(n - n_0)]$: Wrong: saying $y[n] = x[3n]$ is time-invariant. Right: shifting input first gives $x[3n - n_0]$; shifting output second gives $x[3n - 3n_0]$ (time-variant).
+- **Confusing sampling rate** $f_s$ **with signal frequency** $f$: Wrong: saying a $16\text{ kHz}$ recording contains a single $16\text{ kHz}$ tone. Right: $16\text{ kHz}$ means $16{,}000$ measurements per second, capturing signal frequencies below $8\text{ kHz}$.
 - **Writing "non-linear" or "quadratic" for basis combinations:** Wrong: "any point is a quadratic combination of its basis functions." Right: always a **linear** combination $\sum c_i \mathbf{b}_i$.
 - **Treating memoryless systems as non-causal:** Wrong: calling $y[n] = \lvert x[n] \rvert$ anti-causal because it uses no past inputs. Right: it uses no future inputs, so it is **causal** (and memoryless).
 

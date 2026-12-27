@@ -179,13 +179,13 @@ Step by step, starting with $r_0 = z$:
    $$i_n = \arg\min_{k \in \{1,\dots,K\}} \|r_{n-1} - c^{(n)}_k\|_2^2$$
 2. Subtract that codeword to form the next residual:
    $$r_n = r_{n-1} - c^{(n)}_{i_n}$$
-3. Transmit the $N$ integer indices $(i_1, i_2, \dots, i_N)$. Every input vector therefore produces **$N$ codewords**, one from each RVQ layer.
+3. Transmit the $N$ integer indices $(i_1, i_2, \dots, i_N)$. Every input vector therefore produces $N$ **codewords**, one from each RVQ layer.
 4. At the decoder, add the $N$ chosen codewords back together to rebuild the vector:
    $$\hat{z} = \sum_{n=1}^{N} c^{(n)}_{i_n}$$
 
 Now compare the size. With $N$ stages of $K$ codewords each:
-- The encoder stores and searches only **$K \times N$** codewords in total.
-- Because any of the $K$ choices in stage 1 can combine with any of the $K$ choices in stage 2 and so on, the sums can represent **$K^N$** distinct combinations (carrying $N \log_2 K$ bits per frame).
+- The encoder stores and searches only $K \times N$ codewords in total.
+- Because any of the $K$ choices in stage 1 can combine with any of the $K$ choices in stage 2 and so on, the sums can represent $K^N$ distinct combinations (carrying $N \log_2 K$ bits per frame).
 
 For the 6 kbps example above, set $N = 8$ and $K = 1024$:
 - RVQ stores only $1024 \times 8 = 8{,}192$ vectors and searches 1024 entries eight times.
@@ -246,7 +246,7 @@ Squared error drops from $0.20$ to $0.04$ (80% lower). The decoder receives $(2,
   <rect x="120" y="166" width="388" height="58" rx="8" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
   <text x="314" y="191" text-anchor="middle" fill="#eeedf3" font-family="inherit" font-size="15">Reconstruct on decoder: sum chosen vectors</text>
   <text x="314" y="213" text-anchor="middle" fill="#7fd6e0" font-family="inherit" font-size="15">z&#x0302; = c1 + c2  (2 tokens sent, K&#x00B2; combos from 2K rows)</text>
-</svg><figcaption>Two-stage RVQ passes only the leftover residual into the next codebook. The decoder adds the selected codewords together to rebuild an approximation of z.</figcaption></figure>
+</svg><figcaption>Two-stage RVQ passes only the leftover residual into the next codebook. The decoder adds the selected codewords together to rebuild an approximation of $z$.</figcaption></figure>
 
 Try the pre-loaded three-stage vector `[2.6, 1.3]` below (note that the widget numbers codes starting at 0 rather than 1), and watch the squared error shrink after each stage as the residual shrinks toward zero. Then change the vector to `[2.2, 1.6]` with codebooks `0, 0; 2, 2; 4, 0 / 0.4, -0.4; -0.4, 0.4; 0, 0` to verify our paper calculation.
 
@@ -265,7 +265,7 @@ It emits $6$ codewords per input vector (one per layer). It stores $6 \times 256
 Traditional codecs like CELP rely on hand-crafted assumptions about speech: one vocal tract filter, one pitch predictor, one noise codebook. That works well for human voices, but struggles on music, room echo, or overlapping sounds. **Neural audio codecs** replace those hand-built modules with three learned parts trained end to end:
 
 1. **Encoder**: a stack of strided 1-D convolutions (from [CNNs for speech](learn-cnn.html)) that downsamples a raw waveform into a sequence of continuous latent vectors at a much lower frame rate.
-2. **RVQ bottleneck**: turns each latent vector into $N_q$ discrete integer tokens. Because picking the nearest codeword (`argmin`) has zero gradient almost everywhere, training uses the **straight-through estimator**: during backpropagation, gradients skip past the discrete lookup and copy straight into the encoder.
+2. **RVQ bottleneck**: turns each latent vector into $N_q$ discrete integer tokens. Because picking the nearest codeword ($\arg\min$) has zero gradient almost everywhere, training uses the **straight-through estimator**: during backpropagation, gradients skip past the discrete lookup and copy straight into the encoder.
 3. **Decoder**: a mirror-image stack of transposed convolutions that turns the summed codewords back into a waveform.
 
 Two landmark systems define this blueprint:
@@ -300,9 +300,9 @@ Compute all four for a 4-second clip at 75 Hz with $N_q = 8$ RVQ codebooks of si
 
 To **generate** that grid autoregressively, models use three schedules (compared in MusicGen, Copet et al., 2023):
 
-1. **Flattened**: predict every layer of frame 1, then frame 2, and so on. Each layer sees all earlier layers of its frame, at a cost of **$T \times N_q$** steps.
-2. **Parallel**: emit all $N_q$ layers for frame $t$ together in **$T$** steps. Fast, but layer 2 cannot see layer 1 of the same frame.
-3. **Delayed interleaving**: shift layer $n$ by $n - 1$ steps relative to layer 1. Total steps are only **$T + N_q - 1$**, and layer 2 at frame $t$ sees layer 1 at frame $t$.
+1. **Flattened**: predict every layer of frame 1, then frame 2, and so on. Each layer sees all earlier layers of its frame, at a cost of $T \times N_q$ steps.
+2. **Parallel**: emit all $N_q$ layers for frame $t$ together in $T$ steps. Fast, but layer 2 cannot see layer 1 of the same frame.
+3. **Delayed interleaving**: shift layer $n$ by $n - 1$ steps relative to layer 1. Total steps are only $T + N_q - 1$, and layer 2 at frame $t$ sees layer 1 at frame $t$.
 
 For $T = 300$, $N_q = 8$: flattened takes 2,400 steps, parallel takes 300, and delayed takes $300 + 8 - 1 = 307$.
 
@@ -392,8 +392,8 @@ Two design choices dominate semantic tokenisation:
 ### Choosing the vocabulary size $K$
 
 Setting $K$ trades phonetic detail against compactness and modelling ease:
-- **Very small $K$** (for example, $K = 32$): rough quantisation merges distinct phonemes, accents, or short consonant transitions into the same cluster. Acoustic reconstruction gets blurry, yet sequences are easy for a language model to learn with a small softmax output layer.
-- **Very large $K$** (for example, $K = 2000$): fine-grained clusters separate subtle phonetic variants and allophones. Past a point, extra clusters start capturing non-phonetic factors such as speaker identity, pitch, or channel noise, and many cluster IDs appear rarely.
+- **Very small** $K$ (for example, $K = 32$): rough quantisation merges distinct phonemes, accents, or short consonant transitions into the same cluster. Acoustic reconstruction gets blurry, yet sequences are easy for a language model to learn with a small softmax output layer.
+- **Very large** $K$ (for example, $K = 2000$): fine-grained clusters separate subtle phonetic variants and allophones. Past a point, extra clusters start capturing non-phonetic factors such as speaker identity, pitch, or channel noise, and many cluster IDs appear rarely.
 
 Watch how the **bitrate** changes with $K$ at a fixed 50 Hz frame rate (before removing repeats):
 - At $K = 32$: $\log_2 32 = 5.000$ bits per token $\implies 50 \times 5 = 250$ bps.

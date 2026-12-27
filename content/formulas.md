@@ -22,7 +22,7 @@ MFCC order: pre-emphasis, frames, window, FFT, mel filters, log, DCT. A usual fr
 | Mixture | $p(x)=\sum_k \pi_k\,\mathcal N(x\mid\mu_k,\Sigma_k)$ | The weights $\pi_k$ add to $1$ |
 | Log-likelihood | $\sum_{n}\ln\sum_{k}\pi_k\,\mathcal N(x_n\mid\mu_k,\Sigma_k)$ | The sum over $k$ stays inside the log |
 | E step | $\gamma_{nk}=\dfrac{\pi_k\,\mathcal N(x_n\mid\mu_k,\Sigma_k)}{\sum_j \pi_j\,\mathcal N(x_n\mid\mu_j,\Sigma_j)}$ | Each point's shares add to $1$ |
-| M step | $N_k=\sum_n\gamma_{nk},\;\; \mu_k=\dfrac{1}{N_k}\sum_n\gamma_{nk}x_n,\;\; \pi_k=\dfrac{N_k}{N}$ | Variance uses the new mean |
+| M step | $N_k=\sum_n\gamma_{nk}$<br>$\mu_k=\dfrac{1}{N_k}\sum_n\gamma_{nk}x_n$<br>$\pi_k=\dfrac{N_k}{N}$ | Variance uses the new mean |
 
 ## Hidden Markov models
 
@@ -54,7 +54,7 @@ Here $\pi_i$ is a start probability, $a_{ij}$ goes from state $i$ to state $j$, 
 | ReLU | $\max(0,z)$ | Slope $0$ or $1$ |
 | Softmax | $p_i=\dfrac{e^{z_i}}{\sum_j e^{z_j}}$ | Outputs add to $1$ |
 | Cross-entropy | $L=-\ln p_{\text{true}}$ | With softmax, the slope is $p-y$ |
-| Dense layer parameters | $n_{in}\,n_{out}+n_{out}$ | The last term is the biases |
+| Dense layer parameters | $n_{\text{in}}\,n_{\text{out}}+n_{\text{out}}$ | The last term is the biases |
 | Gradient step | $w\leftarrow w-\eta\,\dfrac{\partial L}{\partial w}$ | $\eta$ is the learning rate |
 
 ## Convolution
@@ -63,9 +63,9 @@ Here $\pi_i$ is a start probability, $a_{ij}$ goes from state $i$ to state $j$, 
 |---|---|---|
 | Output length | $\left\lfloor\dfrac{I+2P-K}{S}\right\rfloor+1$ | Round down, then add one |
 | With dilation $D$ | $\left\lfloor\dfrac{I+2P-D(K-1)-1}{S}\right\rfloor+1$ | $D=1$ gives the line above |
-| Parameters | $C_{out}\,(K\cdot K\cdot C_{in}+1)$ | Use $K$ once for 1D convolution |
+| Parameters | $C_{\text{out}}\,(K\cdot K\cdot C_{\text{in}}+1)$ | Use $K$ once for 1D convolution |
 | Total stride | $S_1\times S_2\times\cdots$ | Strides multiply |
-| Receptive field | $R_l=R_{l-1}+(K_l-1)\,J_{l-1},\;\; J_l=J_{l-1}S_l$ | Start with $R_0=1,\ J_0=1$ |
+| Receptive field | $R_l=R_{l-1}+(K_l-1)\,J_{l-1}$<br>$J_l=J_{l-1}S_l$ | Start with $R_0=1$, $J_0=1$ |
 
 ## Recurrent networks and attention
 
@@ -92,7 +92,7 @@ Here $\pi_i$ is a start probability, $a_{ij}$ goes from state $i$ to state $j$, 
 | Bits per token | $\log_2(\text{codebook size})$ | $1024$ entries is $10$ bits |
 | Bitrate | $\text{frames per second}\times\text{codebooks}\times\log_2(\text{size})$ | In bits per second |
 | Tokens in a clip | $\text{seconds}\times\text{frames per second}\times\text{codebooks}$ | Fewer after repeats are merged |
-| Residual VQ | $r_i=r_{i-1}-q_i,\quad \hat x=\sum_i q_i$ | Each stage codes what the last one missed |
+| Residual VQ | $r_i=r_{i-1}-q_i$<br>$\hat x=\sum_i q_i$ | Each stage codes what the last one missed |
 | Size of the RVQ grid | $K^M$ points from $M\times K$ stored vectors | $M$ codebooks of $K$ entries |
 
 ## Speakers and scores

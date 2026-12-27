@@ -58,8 +58,8 @@ A value of $1.0$ means the two vectors point in the exact same direction; $0$ me
 
 Now compare the lazy shortcut "predict the target by copying $f_t$":
 
-- **10 ms ahead ($t + 1$):** dot product is $4.0(3.9) + 2.0(2.1) + 1.0(1.0) = 15.6 + 4.2 + 1.0 = 20.8$. Cosine similarity is $20.8 / (4.5826 \times 4.5409) \approx 0.9996$. Mean squared error is $((0.1)^2 + (-0.1)^2 + 0^2)/3 = 0.0067$.
-- **200 ms ahead ($t + 20$):** dot product is $4.0(0.5) + 2.0(1.0) + 1.0(4.0) = 2.0 + 2.0 + 4.0 = 8.0$. Cosine similarity drops to $8.0 / (4.5826 \times 4.1533) \approx 0.4203$. Mean squared error jumps to $((3.5)^2 + (1.0)^2 + (-3.0)^2)/3 = 22.25/3 \approx 7.4167$.
+- **10 ms ahead** ($t + 1$): dot product is $4.0(3.9) + 2.0(2.1) + 1.0(1.0) = 15.6 + 4.2 + 1.0 = 20.8$. Cosine similarity is $20.8 / (4.5826 \times 4.5409) \approx 0.9996$. Mean squared error is $((0.1)^2 + (-0.1)^2 + 0^2)/3 = 0.0067$.
+- **200 ms ahead** ($t + 20$): dot product is $4.0(0.5) + 2.0(1.0) + 1.0(4.0) = 2.0 + 2.0 + 4.0 = 8.0$. Cosine similarity drops to $8.0 / (4.5826 \times 4.1533) \approx 0.4203$. Mean squared error jumps to $((3.5)^2 + (1.0)^2 + (-3.0)^2)/3 = 22.25/3 \approx 7.4167$.
 
 Copying the current frame scores near perfection at 10 ms and fails completely at 200 ms. That is the exact opposite of what you want for representation learning: high local correlation is wonderful for **compression** (saving bits, as you see in the next lesson on codecs), because redundancy is easy to strip out, but it is a trap for SSL because it makes short-horizon prediction trivial.
 
@@ -100,7 +100,7 @@ Suppose a tiny model produces cosine similarities between $\mathbf{c}_t$ and 4 c
 - Distractor 2: $0.0$
 - Distractor 3: $-0.4$
 
-**Case A: temperature $\kappa = 1.0$ (no sharpening).**
+**Case A:** temperature $\kappa = 1.0$ (no sharpening).
 The scaled logits are just $[0.8,\, 0.2,\, 0.0,\, -0.4]$.
 - $e^{0.8} \approx 2.2255$
 - $e^{0.2} \approx 1.2214$
@@ -110,7 +110,7 @@ The scaled logits are just $[0.8,\, 0.2,\, 0.0,\, -0.4]$.
 - Probability on the true target: $2.2255 / 5.1173 \approx 0.4349$
 - Loss: $-\ln(0.4349) \approx 0.8326$
 
-**Case B: temperature $\kappa = 0.1$ (wav2vec 2.0 default).**
+**Case B:** temperature $\kappa = 0.1$ (wav2vec 2.0 default).
 Dividing every similarity by $0.1$ multiplies them by $10$, giving logits $[8.0,\, 2.0,\, 0.0,\, -4.0]$.
 - $e^{8.0} \approx 2980.9580$
 - $e^{2.0} \approx 7.3891$
@@ -253,7 +253,7 @@ Moving from wav2vec 1.0 to wav2vec 2.0 changes three concrete things:
 3. **Streaming trade-off:** Bidirectional attention needs future audio frames before producing a representation for time $t$. That makes standard wav2vec 2.0 non-causal and harder to run in low-latency streaming than a causal encoder.
 
 :::check Why does wav2vec 2.0 include a diversity loss alongside its contrastive loss during pre-training?
-Without a diversity loss, the online Gumbel-Softmax product quantizer could collapse and assign almost every frame to one or two codewords. That makes the contrastive task degenerate; the diversity loss encourages uniform use across all V entries in each codebook.
+Without a diversity loss, the online Gumbel-Softmax product quantizer could collapse and assign almost every frame to one or two codewords. That makes the contrastive task degenerate; the diversity loss encourages uniform use across all $V$ entries in each codebook.
 :::
 
 {{pyq:J26_16}}
@@ -344,7 +344,7 @@ For a tiny worked step with $C = 4$ clusters where the true cluster ID at a mask
 - Probability on cluster 2: $2980.958 / 3011.151 \approx 0.9900$.
 - Cross-entropy loss $L_m = -\ln(0.9900) \approx 0.0101$.
 
-Notice the contrast with wav2vec 2.0: HuBERT evaluates against **all $C$ cluster IDs** (classification with cross-entropy), not a sampled set of 100 distractors from the same clip.
+Notice the contrast with wav2vec 2.0: HuBERT evaluates against **all** $C$ **cluster IDs** (classification with cross-entropy), not a sampled set of 100 distractors from the same clip.
 
 ### Side-by-side comparison
 
@@ -358,7 +358,7 @@ Notice the contrast with wav2vec 2.0: HuBERT evaluates against **all $C$ cluster
 | Pre-training loss | Binary contrastive vs 10 distractors | Contrastive ($\kappa=0.1$) vs 100 distractors + diversity loss | Cross-entropy over cluster IDs (masked frames) |
 | Standard ASR fine-tuning | Feeds $\mathbf{c}_t$ to separate acoustic model | Linear head + CTC loss | Linear head + CTC loss |
 
-:::check In HuBERT Round 2, why are k-means clusters computed on the 6th Transformer layer of Round 1 instead of running k-means on MFCCs again with K = 500?
+:::check In HuBERT Round 2, why are k-means clusters computed on the 6th Transformer layer of Round 1 instead of running k-means on MFCCs again with $K = 500$?
 MFCCs capture only local short-window spectrum and ignore context, so clustering them again still splits the same phoneme across speakers or contexts. Layer 6 of the Round 1 Transformer already integrates wider acoustic and phonetic context, giving cleaner, more consistent discrete targets for Round 2.
 :::
 
@@ -377,7 +377,7 @@ Compute the size of that linear head for HuBERT Base ($d = 768$, 29 output class
 
 $$\text{weights} + \text{biases} = 768 \times 29 + 29 = 22{,}272 + 29 = 22{,}301 \text{ parameters}$$
 
-Compare $22{,}301$ parameters to the 95,000,000 parameters of the Base encoder: the linear head is only **$0.0235\%$** of the total model. Almost all the speech knowledge already lives inside the pre-trained Transformer.
+Compare $22{,}301$ parameters to the 95,000,000 parameters of the Base encoder: the linear head is only **0.0235%** of the total model. Almost all the speech knowledge already lives inside the pre-trained Transformer.
 
 The reason this linear head uses **Connectionist Temporal Classification (CTC)** loss is alignment: as you learned in [End-to-end recognition: CTC and RNN-T](learn-e2e.html), real ASR datasets usually give you a clip of audio and a plain sentence transcript, with **no frame-by-frame timestamps**. If a 5-second clip produces 249 frames (at 20 ms step) and the transcript is `"hello"`, you do not know which of those 249 frames hold `h`, `e`, `l`, or `o`. CTC introduces the blank token and sums probabilities over every valid monotonic alignment that collapses to `"hello"`. That removes the need for forced alignments or phoneme-level labels.
 

@@ -44,38 +44,38 @@ It also saves a **backpointer** recording which previous state $i$ produced that
 
 | Current \ Next | Light ($L$) | Normal ($N$) | Heavy ($H$) |
 | :--- | :---: | :---: | :---: |
-| **Light ($L$)** | $0.5$ | $0.4$ | $0.1$ |
-| **Normal ($N$)** | $0.2$ | $0.2$ | $0.6$ |
-| **Heavy ($H$)** | $0.1$ | $0.1$ | $0.8$ |
+| **Light** ($L$) | $0.5$ | $0.4$ | $0.1$ |
+| **Normal** ($N$) | $0.2$ | $0.2$ | $0.6$ |
+| **Heavy** ($H$) | $0.1$ | $0.1$ | $0.8$ |
 
 Check each row sum: $0.5+0.4+0.1 = 1$, $0.2+0.2+0.6 = 1$, and $0.1+0.1+0.8 = 1$. Start with **Light** known at $t = 0$, and forecast $t = 1, 2, 3$.
 
 *Greedy forecast:*
-- At $t = 1$, from $L$: $\max(0.5, 0.4, 0.1) = 0.5$, pick **$L$**.
-- At $t = 2$, from $L$: best is again $0.5$, pick **$L$**.
-- At $t = 3$, from $L$: best is again $0.5$, pick **$L$**.
+- At $t = 1$, from $L$: $\max(0.5, 0.4, 0.1) = 0.5$, pick $L$.
+- At $t = 2$, from $L$: best is again $0.5$, pick $L$.
+- At $t = 3$, from $L$: best is again $0.5$, pick $L$.
 - Greedy path: $L \to L \to L \to L$ with probability $0.5 \times 0.5 \times 0.5 = 0.125$.
 
 *Viterbi forecast:* Set $\gamma_L(0) = 1$ and $\gamma_N(0) = \gamma_H(0) = 0$.
 
-- **$t = 1$** (only $L$ is nonzero at $t = 0$):
+- $t = 1$ (only $L$ is nonzero at $t = 0$):
   - $\gamma_L(1) = 1 \times 0.5 = 0.5$ (bp: $L$)
   - $\gamma_N(1) = 1 \times 0.4 = 0.4$ (bp: $L$)
   - $\gamma_H(1) = 1 \times 0.1 = 0.1$ (bp: $L$)
 
-- **$t = 2$** (check all three predecessors into each state):
+- $t = 2$ (check all three predecessors into each state):
   - $\gamma_L(2) = \max(0.5 \times 0.5,\; 0.4 \times 0.2,\; 0.1 \times 0.1) = \max(0.25,\; 0.08,\; 0.01) = 0.25$ (bp: $L$)
   - $\gamma_N(2) = \max(0.5 \times 0.4,\; 0.4 \times 0.2,\; 0.1 \times 0.1) = \max(0.20,\; 0.08,\; 0.01) = 0.20$ (bp: $L$)
   - $\gamma_H(2) = \max(0.5 \times 0.1,\; 0.4 \times 0.6,\; 0.1 \times 0.8) = \max(0.05,\; 0.24,\; 0.08) = 0.24$ (bp: $N$)
 
-- **$t = 3$**:
+- $t = 3$:
   - $\gamma_L(3) = \max(0.25 \times 0.5,\; 0.20 \times 0.2,\; 0.24 \times 0.1) = \max(0.125,\; 0.04,\; 0.024) = 0.125$ (bp: $L$)
   - $\gamma_N(3) = \max(0.25 \times 0.4,\; 0.20 \times 0.2,\; 0.24 \times 0.1) = \max(0.10,\; 0.04,\; 0.024) = 0.10$ (bp: $L$)
   - $\gamma_H(3) = \max(0.25 \times 0.1,\; 0.20 \times 0.6,\; 0.24 \times 0.8) = \max(0.025,\; 0.12,\; 0.192) = 0.192$ (bp: $H$)
 
 Start backtracking at the largest score in the final column: $\gamma_H(3) = 0.192$. Follow the backpointers backward: $H$ (at 3) $\leftarrow$ $H$ (at 2) $\leftarrow$ $N$ (at 1) $\leftarrow$ $L$ (at 0).
 
-The Viterbi path is **$L \to N \to H \to H$** with probability $0.4 \times 0.6 \times 0.8 = 0.192$. That beats the greedy path ($0.125$) by more than $50\%$. Greedy got stuck in $L$ because $0.5$ looked slightly better than $0.4$ on step 1, missing the sticky $H \to H$ loop that pays off at steps 2 and 3.
+The Viterbi path is $L \to N \to H \to H$ with probability $0.4 \times 0.6 \times 0.8 = 0.192$. That beats the greedy path ($0.125$) by more than $50\%$. Greedy got stuck in $L$ because $0.5$ looked slightly better than $0.4$ on step 1, missing the sticky $H \to H$ loop that pays off at steps 2 and 3.
 
 :::trap Do not stitch column winners together
 At $t = 1$ the top score is $L$ ($0.5$), at $t = 2$ it is $L$ ($0.25$), and at $t = 3$ it is $H$ ($0.192$). Reading the highest box in each column gives $L \to L \to H$, a path whose real probability is only $0.5 \times 0.5 \times 0.1 = 0.025$. Always pick the maximum in the final column only, then follow its backpointers home.
@@ -140,7 +140,7 @@ Multiply its three transitions: $0.5 \times 0.4 \times 0.6 = 0.120$. It sits thi
 <text x="634" y="195" text-anchor="middle" fill="#eeedf3" font-family="inherit" font-size="15">o3</text>
 <text x="346" y="195" text-anchor="middle" fill="#7fd6e0" font-family="inherit" font-size="15">obs</text>
 <text x="515" y="236" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">dashed boxes are hidden; solid boxes are observed</text>
-</svg><figcaption>A Markov chain has one random layer (transitions A between states you see). An HMM adds a second layer (emissions B) that generates the observations you actually receive.</figcaption></figure>
+</svg><figcaption>A Markov chain has one random layer (transitions $A$ between states you see). An HMM adds a second layer (emissions $B$) that generates the observations you actually receive.</figcaption></figure>
 
 **The mechanism.** A discrete HMM is written $\lambda = (A, B, \pi)$ for its parameters, together with a set of $N$ hidden states $S$ and a vocabulary of $M$ observation symbols $V = \{v_1, \dots, v_M\}$. The observed sequence of length $T$ is $O = (o_1, o_2, \dots, o_T)$.
 
@@ -171,13 +171,13 @@ Notice one subtle consequence: in an HMM, the observations $o_1, o_2, \dots, o_T
 
 | From \ To | $W$ | $C$ |
 | :--- | :---: | :---: |
-| **$W$** | $0.7$ | $0.3$ |
-| **$C$** | $0.4$ | $0.6$ |
+| $W$ | $0.7$ | $0.3$ |
+| $C$ | $0.4$ | $0.6$ |
 
 | State \ Drink | Juice | Tea | Soup |
 | :--- | :---: | :---: | :---: |
-| **$W$** | $0.5$ | $0.4$ | $0.1$ |
-| **$C$** | $0.1$ | $0.4$ | $0.5$ |
+| $W$ | $0.5$ | $0.4$ | $0.1$ |
+| $C$ | $0.1$ | $0.4$ | $0.5$ |
 
 Verify every rule: $\pi_W + \pi_C = 0.6 + 0.4 = 1$. Transition rows: $0.7+0.3 = 1$ and $0.4+0.6 = 1$. Emission rows: $0.5+0.4+0.1 = 1$ and $0.1+0.4+0.5 = 1$. Now check a *column* of the emission table: for Soup, $0.1 + 0.5 = 0.6 \neq 1$. That is completely valid. Columns do not have to sum to $1$.
 
@@ -226,10 +226,10 @@ Evaluation (question 1). You run the Forward algorithm on both models to compute
 $$\alpha_j(t) = P(o_1, o_2, \dots, o_t, q_t = j \mid \lambda).$$
 
 Compute it in three steps:
-1. **Initialise ($t = 1$):** for each state $j \in \{1, \dots, N\}$,
+1. **Initialise** ($t = 1$): for each state $j \in \{1, \dots, N\}$,
    $$\alpha_j(1) = \pi_j \cdot b_j(o_1).$$
    Start in state $j$ and emit the first observation $o_1$.
-2. **Recurse ($t = 2, \dots, T$):** for each state $j$, add up all ways to arrive from any previous state $i$, then multiply by the emission probability of seeing $o_t$ in state $j$:
+2. **Recurse** ($t = 2, \dots, T$): for each state $j$, add up all ways to arrive from any previous state $i$, then multiply by the emission probability of seeing $o_t$ in state $j$:
    $$\alpha_j(t) = \left[\sum_{i=1}^{N} \alpha_i(t-1) \cdot a_{ij}\right] b_j(o_t).$$
    The sum gathers every path ending in $j$ at time $t$; pulling $b_j(o_t)$ outside saves repeating the same multiplication $N$ times.
 3. **Terminate:** add up the final column across all states:
@@ -237,15 +237,15 @@ Compute it in three steps:
 
 **A worked example with real numbers.** Use the Warm ($W$) / Cool ($C$) café model from above ($\pi = [0.6, 0.4]$, $A = \begin{bmatrix}0.7 & 0.3\\0.4 & 0.6\end{bmatrix}$, $B$ rows for Juice, Tea, Soup = $[0.5, 0.4, 0.1]$ and $[0.1, 0.4, 0.5]$). Observe $O = (\text{Juice}, \text{Tea}, \text{Soup})$.
 
-1. **$t = 1$ (Juice):**
+1. $t = 1$ **(Juice):**
    - $\alpha_W(1) = 0.6 \times 0.5 = 0.30$
    - $\alpha_C(1) = 0.4 \times 0.1 = 0.04$
 
-2. **$t = 2$ (Tea):**
+2. $t = 2$ **(Tea):**
    - $\alpha_W(2) = (0.30 \times 0.7 + 0.04 \times 0.4) \times 0.4 = (0.21 + 0.016) \times 0.4 = 0.226 \times 0.4 = 0.0904$
    - $\alpha_C(2) = (0.30 \times 0.3 + 0.04 \times 0.6) \times 0.4 = (0.09 + 0.024) \times 0.4 = 0.114 \times 0.4 = 0.0456$
 
-3. **$t = 3$ (Soup):**
+3. $t = 3$ **(Soup):**
    - $\alpha_W(3) = (0.0904 \times 0.7 + 0.0456 \times 0.4) \times 0.1 = (0.06328 + 0.01824) \times 0.1 = 0.08152 \times 0.1 = 0.008152$
    - $\alpha_C(3) = (0.0904 \times 0.3 + 0.0456 \times 0.6) \times 0.5 = (0.02712 + 0.02736) \times 0.5 = 0.05448 \times 0.5 = 0.027240$
 
@@ -297,11 +297,11 @@ Forward uses $\sum$ and adds the final column to get $P(O \mid \lambda)$. Viterb
 
 Run Viterbi on the café model for $O = (\text{Juice}, \text{Tea}, \text{Soup})$:
 
-- **$t = 1$ (Juice):** $\gamma_W(1) = 0.6 \times 0.5 = 0.30$, $\gamma_C(1) = 0.4 \times 0.1 = 0.04$.
-- **$t = 2$ (Tea, $b_W = 0.4, b_C = 0.4$):**
+- $t = 1$ **(Juice):** $\gamma_W(1) = 0.6 \times 0.5 = 0.30$, $\gamma_C(1) = 0.4 \times 0.1 = 0.04$.
+- $t = 2$ (Tea, $b_W = 0.4, b_C = 0.4$):
   - Into $W$: from $W$: $0.30 \times 0.7 \times 0.4 = 0.084$; from $C$: $0.04 \times 0.4 \times 0.4 = 0.0064$. Winner: $\gamma_W(2) = 0.084$ (bp: $W$).
   - Into $C$: from $W$: $0.30 \times 0.3 \times 0.4 = 0.036$; from $C$: $0.04 \times 0.6 \times 0.4 = 0.0096$. Winner: $\gamma_C(2) = 0.036$ (bp: $W$).
-- **$t = 3$ (Soup, $b_W = 0.1, b_C = 0.5$):**
+- $t = 3$ (Soup, $b_W = 0.1, b_C = 0.5$):
   - Into $W$: from $W$: $0.084 \times 0.7 \times 0.1 = 0.00588$; from $C$: $0.036 \times 0.4 \times 0.1 = 0.00144$. Winner: $\gamma_W(3) = 0.00588$ (bp: $W$).
   - Into $C$: from $W$: $0.084 \times 0.3 \times 0.5 = 0.0126$; from $C$: $0.036 \times 0.6 \times 0.5 = 0.0108$. Winner: $\gamma_C(3) = 0.0126$ (bp: $W$).
 
@@ -336,16 +336,16 @@ Now model three hidden audio states: **Silence** (`Sil`), **Vowel** (`V`), and *
 
 *Greedy decoding:*
 - At $t = 1$ (`Mid`), from `Sil`: `Sil` $= 0.5 \times 0.2 = 0.10$, `V` $= 0.3 \times 0.3 = 0.09$, `F` $= 0.2 \times 0.7 = 0.14$. Greedy locks into **`F`**.
-- At $t = 2$ (`High`), from `F`: `Sil` $= 0.3 \times 0.1 = 0.03$, `V` $= 0.1 \times 0.6 = 0.06$, `F` $= 0.6 \times 0.1 = 0.06$. Tie between `V` and `F`, giving `Sil → F → V` or `Sil → F → F`, each with probability $0.14 \times 0.06 = 0.0084$.
+- At $t = 2$ (`High`), from `F`: `Sil` $= 0.3 \times 0.1 = 0.03$, `V` $= 0.1 \times 0.6 = 0.06$, `F` $= 0.6 \times 0.1 = 0.06$. Tie between `V` and `F`, giving $\text{Sil} \to \text{F} \to \text{V}$ or $\text{Sil} \to \text{F} \to \text{F}$, each with probability $0.14 \times 0.06 = 0.0084$.
 
 *Viterbi decoding:* Start with $\gamma_{\text{Sil}}(0) = 1$, $\gamma_{\text{V}}(0) = 0$, $\gamma_{\text{F}}(0) = 0$.
 
-- **$t = 1$ (`Mid`):**
+- $t = 1$ (`Mid`):
   - $\gamma_{\text{Sil}}(1) = 1 \times 0.5 \times 0.2 = 0.10$ (bp: `Sil`)
   - $\gamma_{\text{V}}(1) = 1 \times 0.3 \times 0.3 = 0.09$ (bp: `Sil`)
   - $\gamma_{\text{F}}(1) = 1 \times 0.2 \times 0.7 = 0.14$ (bp: `Sil`)
 
-- **$t = 2$ (`High`):** check all three predecessors for each state:
+- $t = 2$ (`High`): check all three predecessors for each state:
   - **`Sil`** ($b = 0.1$):
     - from `Sil`: $0.10 \times 0.5 \times 0.1 = 0.0050$
     - from `V`: $0.09 \times 0.2 \times 0.1 = 0.0018$
@@ -362,7 +362,7 @@ Now model three hidden audio states: **Silence** (`Sil`), **Vowel** (`V`), and *
     - from `F`: $0.14 \times 0.6 \times 0.1 = 0.0084$
     - Best: $\gamma_{\text{F}}(2) = 0.0084$ (bp: `F`).
 
-The largest score at $t = 2$ is $\gamma_{\text{V}}(2) = 0.0324$. Following backpointers gives **`Sil → V → V`**. Even though `V` was in **last place** at $t = 1$ ($0.09$), keeping it alive let Viterbi find a path nearly four times more probable than greedy's $0.0084$.
+The largest score at $t = 2$ is $\gamma_{\text{V}}(2) = 0.0324$. Following backpointers gives $\text{Sil} \to \text{V} \to \text{V}$. Even though `V` was in **last place** at $t = 1$ ($0.09$), keeping it alive let Viterbi find a path nearly four times more probable than greedy's $0.0084$.
 
 <figure><svg viewBox="0 0 700 326" role="img" aria-label="Three-state Viterbi trellis for Silence, Vowel, and Fricative states across t=0 known Silence, t=1 Mid energy, and t=2 High energy, showing the optimal Viterbi path Sil to V to V at 0.0324 in purple and one tied greedy path Sil to F to V at 0.0084 in dashed cyan">
 <defs>
@@ -413,7 +413,7 @@ The largest score at $t = 2$ is $\gamma_{\text{V}}(2) = 0.0324$. Following backp
 <text x="154" y="311" fill="#eeedf3" font-family="inherit" font-size="15">Viterbi: Sil &#8594; V &#8594; V (0.0324)</text>
 <line x1="398" y1="306" x2="434" y2="306" stroke="#7fd6e0" stroke-width="2.2" stroke-dasharray="6 4"/>
 <text x="444" y="311" fill="#7fd6e0" font-family="inherit" font-size="15">Greedy: Sil &#8594; F &#8594; V (0.0084)</text>
-</svg><figcaption>At t = 1, F has the highest score (0.1400) and V has the lowest (0.0900). Viterbi keeps every state alive, so at t = 2 the path Sil &#8594; V &#8594; V beats the greedy choice (Sil &#8594; F &#8594; V, tied with Sil &#8594; F &#8594; F at 0.0084) by almost four times.</figcaption></figure>
+</svg><figcaption>At $t = 1$, $\text{F}$ has the highest score (0.1400) and $\text{V}$ has the lowest (0.0900). Viterbi keeps every state alive, so at $t = 2$ the path $\text{Sil} \to \text{V} \to \text{V}$ beats the greedy choice ($\text{Sil} \to \text{F} \to \text{V}$, tied with $\text{Sil} \to \text{F} \to \text{F}$ at 0.0084) by almost four times.</figcaption></figure>
 
 Switch between **Viterbi** and **Forward** below and click any cell to inspect its exact arithmetic; try entering the Warm/Cool numbers (`0.6, 0.4` start; `0.7, 0.3; 0.4, 0.6` transitions; `0.5, 0.4, 0.1; 0.1, 0.4, 0.5` emissions; observations `1, 2, 3`) and compare the final column's max with its sum.
 
@@ -662,7 +662,7 @@ This table summarises **six end terms and seven quizzes**. It is a small sample,
 - **Multiplying Day 0 by an emission probability.** Wrong: multiplying a given starting state at $t = 0$ by $b_{q_0}(o_1)$. Right: set $\gamma_{q_0}(0) = 1$ and apply $o_1$ at $t = 1$.
 - **Stitching column winners instead of backtracking.** Wrong: reading the highest $\gamma$ inside each column independently. Right: pick the max in the *final* column only and follow backpointers backward.
 - **Missing an exact tie.** Wrong: silently picking the first predecessor when two candidates are equal. Right: check every product carefully and report both tied paths (or state that a tie occurred).
-- **Forgetting emission probabilities at $t \ge 1$.** Wrong: using only transition weights $a_{ij}$ in an HMM problem. Right: multiply by $b_j(o_t)$ at every observed step.
+- **Forgetting emission probabilities at** $t \ge 1$. Wrong: using only transition weights $a_{ij}$ in an HMM problem. Right: multiply by $b_j(o_t)$ at every observed step.
 - **Summing emission probabilities across states.** Wrong: $\sum_{j=1}^N b_j(k) = 1$. Right: emissions sum across the $M$ symbols for each fixed state $j$: $\sum_{k=1}^M b_j(k) = 1$.
 - **Saying observations in an HMM are Markovian.** Wrong: claiming today's observation replaces all past history. Right: only the *hidden states* satisfy the Markov property.
 - **Mixing up Forward and Viterbi jobs.** Wrong: saying Forward finds the most likely state sequence. Right: Forward computes total data likelihood $P(O \mid \lambda)$; Viterbi finds the single best path.

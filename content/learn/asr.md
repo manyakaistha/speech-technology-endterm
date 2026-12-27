@@ -77,7 +77,7 @@ Parameters of the GMM-HMM are trained jointly with **Expectation-Maximisation** 
 <text x="630" y="163" fill="#eeedf3" font-family="inherit" font-size="15" text-anchor="middle">Best text</text>
 <text x="630" y="182" fill="#bebaca" font-family="inherit" font-size="15" text-anchor="middle">words Ŵ</text>
 <line x1="530" y1="167" x2="572" y2="167" stroke="#c4b2ff" stroke-width="1.8" marker-end="url(#asr-arrow1p)"/>
-</svg><figcaption>How the four parts of a classical recogniser meet inside the decoder to pick the word sequence with the highest product P(X | W) P(W).</figcaption></figure>
+</svg><figcaption>How the four parts of a classical recogniser meet inside the decoder to pick the word sequence with the highest product $P(X \mid W)\, P(W)$.</figcaption></figure>
 
 **Worked example.** First, compare two candidate phrases for one recording $X$. Suppose the acoustic model slightly favours "I scream", while the language model strongly favours "ice cream":
 
@@ -367,7 +367,7 @@ Score `<s> we read notes </s>`:
 
 Some quiz papers in this course reuse the *same* symbol `<s>` for both sentence start and sentence end, writing `<s> Leo buys tea <s>`. That introduces a famous counting trap.
 
-In a corpus of $M$ sentences padded this way, `<s>` appears **$2M$ times as a raw token**: $M$ times on the left and $M$ times on the right. Yet the ending `<s>` never has a word after it, so it **never begins a bigram**. When `<s>` is the conditioning context $w_{i-1}$, the denominator $C(\text{<s>})$ is the number of bigrams that *start* with `<s>`, which is **$M$**, not $2M$.
+In a corpus of $M$ sentences padded this way, `<s>` appears **$2M$ times as a raw token**: $M$ times on the left and $M$ times on the right. Yet the ending `<s>` never has a word after it, so it **never begins a bigram**. When `<s>` is the conditioning context $w_{i-1}$, the denominator $C(\text{<s>})$ is the number of bigrams that *start* with `<s>`, which is $M$, not $2M$.
 
 <figure><svg viewBox="0 0 700 226" role="img" aria-label="Diagram showing two training sentences marked with the same start and end symbol, highlighting that only the left markers begin bigrams and enter the denominator.">
 <defs>

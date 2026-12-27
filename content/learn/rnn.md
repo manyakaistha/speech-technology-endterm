@@ -83,7 +83,7 @@ The crucial rule is **weight sharing across time**: the exact same matrices $W_x
   <text x="349" y="257" fill="#bebaca" font-family="inherit" font-size="15" text-anchor="middle">t = 1</text>
   <text x="475" y="257" fill="#bebaca" font-family="inherit" font-size="15" text-anchor="middle">t = 2</text>
   <text x="601" y="257" fill="#bebaca" font-family="inherit" font-size="15" text-anchor="middle">t = 3</text>
-</svg><figcaption>The same recurrent cell (left) unrolled across three steps (right). Every step reuses the exact same matrices W_x, W_h, and W_y.</figcaption></figure>
+</svg><figcaption>The same recurrent cell (left) unrolled across three steps (right). Every step reuses the exact same matrices $W_x$, $W_h$, and $W_y$.</figcaption></figure>
 
 **Worked example.** Take a 2-unit hidden state ($d=2$) and 2-unit input ($m=2$) with:
 
@@ -198,7 +198,7 @@ Because a gate outputs numbers in $(0, 1)$, multiplying by a gate acts like a di
 5. **Output gate ($o_t$) and hidden state ($h_t$):** squashes the updated cell state into $(-1, 1)$ with $\tanh$ and filters which slots become the visible output $h_t$ (sent both to the next step and upward to the next layer or classifier):
    $$o_t = \sigma(W_o [h_{t-1}, x_t] + b_o), \qquad h_t = o_t \odot \tanh(c_t)$$
 
-Look at the activation roles. All three **gates** ($f_t, i_t, o_t$) use the **sigmoid** $\sigma$ because valves need values in $(0, 1)$. The **candidate** $\tilde{c}_t$ and the **cell-state readout** use **$\tanh$** because memory content needs signed values in $(-1, 1)$ that can both increase and decrease slots.
+Look at the activation roles. All three **gates** ($f_t, i_t, o_t$) use the **sigmoid** $\sigma$ because valves need values in $(0, 1)$. The **candidate** $\tilde{c}_t$ and the **cell-state readout** use $\tanh$ because memory content needs signed values in $(-1, 1)$ that can both increase and decrease slots.
 
 Why does this stop vanishing gradients? Look at the derivative of the additive cell-state update with respect to $c_{t-1}$:
 
@@ -270,7 +270,7 @@ Along the cell-state highway, the gradient flows back mostly multiplied by $f_t$
   <line x1="572" y1="165" x2="572" y2="28" stroke="#9691a5" stroke-width="2" stroke-dasharray="4 4"/>
   <line x1="572" y1="28" x2="572" y2="14" stroke="#9691a5" stroke-width="2" marker-end="url(#rnn-arr2)"/>
   <text x="588" y="20" fill="#bebaca" font-family="inherit" font-size="15">h_t (up)</text>
-</svg><figcaption>One LSTM cell at step t. The three purple σ boxes are sigmoid valves in (0, 1); the two cyan tanh boxes produce signed values in (-1, 1). Circles mark element-wise multiply (×) and add (+).</figcaption></figure>
+</svg><figcaption>One LSTM cell at step $t$. The three purple $\sigma$ boxes are sigmoid valves in $(0, 1)$; the two cyan $\tanh$ boxes produce signed values in $(-1, 1)$. Circles mark element-wise multiply ($\times$) and add ($+$).</figcaption></figure>
 
 **Worked example.** Trace a 1-D LSTM cell ($d=1, m=1$) for one step. Suppose $c_{t-1} = 0.8$, $h_{t-1} = 0.5$, and $x_t = 1.0$, with weights $[w_h, w_x]$ and biases:
 - Forget: $W_f = [0.4, 0.6]$, $b_f = 0.2$
@@ -441,7 +441,7 @@ Attention removes the fixed-vector bottleneck because $c_t$ is built fresh at ev
   <text x="630" y="102" fill="#7fd6e0" font-family="inherit" font-size="17" text-anchor="middle">y_t</text>
   <text x="502" y="42" fill="#bebaca" font-family="inherit" font-size="15" text-anchor="middle">Decoder step t</text>
   <line x1="502" y1="74" x2="502" y2="54" stroke="#9691a5" stroke-width="1.6" stroke-dasharray="4 3"/>
-</svg><figcaption>At decoder step t, the previous decoder state s_{t-1} scores every encoder state h_i. Softmax turns those scores into weights α_ti (thicker arrow shows stronger focus on h_2), and the weighted sum c_t feeds the decoder to predict y_t.</figcaption></figure>
+</svg><figcaption>At decoder step $t$, the previous decoder state $s_{t-1}$ scores every encoder state $h_i$. Softmax turns those scores into weights $\alpha_{ti}$ (thicker arrow shows stronger focus on $h_2$), and the weighted sum $c_t$ feeds the decoder to predict $y_t$.</figcaption></figure>
 
 **Worked example.** Let three encoder states be $h_1 = [1, 0]^\top$, $h_2 = [0, 2]^\top$, $h_3 = [1, 1]^\top$, and let the decoder state be $s = [0, 1]^\top$.
 
@@ -641,7 +641,7 @@ Across **six end terms and seven quizzes**, this topic accounts for $2$ of $50$ 
 
 - **Wrong:** plain RNNs suffer only from vanishing gradients. **Right:** they suffer from **both** vanishing and exploding gradients depending on whether repeated step factors stay below or above $1$.
 - **Wrong:** gradient clipping solves vanishing gradients. **Right:** gradient clipping caps large norms and fixes **exploding** gradients only; vanishing gradients need gated cells (LSTM/GRU) or shortcuts.
-- **Wrong:** LSTM gates use $\tanh$ and the candidate uses sigmoid. **Right:** all three **gates** ($f_t, i_t, o_t$) use **sigmoid $\sigma$** in $(0, 1)$; the candidate $\tilde{c}_t$ and the cell-state readout use **$\tanh$** in $(-1, 1)$.
+- **Wrong:** LSTM gates use $\tanh$ and the candidate uses sigmoid. **Right:** all three **gates** ($f_t, i_t, o_t$) use **sigmoid** $\sigma$ in $(0, 1)$; the candidate $\tilde{c}_t$ and the cell-state readout use $\tanh$ in $(-1, 1)$.
 - **Wrong:** CNN and pooling give LSTM long-range memory. **Right:** **gates** and the additive cell-state update give LSTM long-range memory.
 - **Wrong:** attention weights sum to $1$ across decoder time steps. **Right:** softmax normalizes across **encoder positions** for each fixed decoder step.
 - **Wrong:** doubly stochastic regularization replaces softmax during decoding. **Right:** it adds a differentiable **penalty term to the training loss**, leaving softmax and decoding unchanged.

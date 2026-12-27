@@ -28,7 +28,7 @@ function lesson(src, where) {
   src = src.replace(/\{\{pyq:(\w+)\}\}/g, (_, id) => keep(pyq(id))).replace(/\{\{widget:(\w+)\}\}/g, (_, w) => keep(`<div class="widget" data-w="${w}"></div>`));
   const box = s => s.replace(/^:::(key|trap|pre|note|extra|check) ?(.*)\n([\s\S]*?)^:::\s*$/gm, (_, k, t, b) => keep(k === 'check' ? `<details class="check"><summary><b>Check yourself</b>${R.inline(t)}<i>Answer it first, then open this.</i></summary><div>${R.block(b, true)}</div></details>` : `<div class="note ${k}">${t ? `<b>${R.inline(t)}</b>` : ''}${R.block(b, true)}</div>`));
   let html = R.block(box(src), true); for (let i = 0; i < 3; i++) html = html.replace(/<div data-hold="(\d+)"><\/div>/g, (_, k) => hold[+k]);
-  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const p = t.replace(/<annotation[\s\S]*?<\/annotation>|<[^>]+>/g, ''), id = slug(p); heads.push([id, p]); return `<h2 id="${id}">${t}</h2>`; });
+  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const p = t.replace(/<annotation[\s\S]*?<\/annotation>|<[^>]+>/g, ''), id = slug(p); heads.push([id, t]); return `<h2 id="${id}">${t}</h2>`; });
   if (/\{\{|:::/.test(html)) throw Error('unprocessed marker in ' + where); return { html, heads, terms };
 }
 const glossary = [], evidence = t => `${t.rm} of 50 marks in the 2025 and 2026 end terms, ${t.om} of 160 in the four older ones${t.qm ? `, ${t.qm} in quizzes` : ''}`;

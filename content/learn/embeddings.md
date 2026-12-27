@@ -9,7 +9,7 @@ After [Transformers](learn-transformers.html), you have an architecture that rea
 
 ## One-hot vectors and why they fail
 
-**The problem.** Suppose you have a four-word vocabulary: `cat`, `dog`, `car`, `run`. A neural network takes numbers, not letters. If you just assign integers (`cat = 1`, `dog = 2`, `car = 3`, `run = 4`), you accidentally tell the model that `car` is halfway between `dog` and `run`, and that `run` is four times larger than `cat`. Those numbers encode alphabet or list order, not meaning.
+**The problem.** Suppose you have a four-word vocabulary: `cat`, `dog`, `car`, `run`. A neural network takes numbers, not letters. If you just assign integers (`cat` $= 1$, `dog` $= 2$, `car` $= 3$, `run` $= 4$), you accidentally tell the model that `car` is halfway between `dog` and `run`, and that `run` is four times larger than `cat`. Those numbers encode alphabet or list order, not meaning.
 
 **The idea.** The simplest neutral representation gives every word its own slot in a checklist. That vector is a **one-hot vector**: a single $1$ at the word's index and $0$ everywhere else.
 
@@ -93,7 +93,7 @@ Each one-hot vector doubles in length (from 20,000 to 40,000 entries), while the
 <line x1="566" y1="167" x2="611" y2="221" stroke="#9691a5" stroke-width="1.6" marker-end="url(#emb-arr)"/>
 <text x="172" y="256" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">1 update per window</text>
 <text x="528" y="256" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">4 pairs per window (c = 2)</text>
-</svg><figcaption>Word2Vec architectures on the sentence "the cat sat on mat" with window radius c = 2. Notice that neither model encodes the order of the context words; both treat the window as a bag of neighbours.</figcaption></figure>
+</svg><figcaption>Word2Vec architectures on the sentence "the cat sat on mat" with window radius $c = 2$. Notice that neither model encodes the order of the context words; both treat the window as a bag of neighbours.</figcaption></figure>
 
 **The mechanism.** Focus on **Skip-gram**, which tends to work better on smaller corpora and rarer words because every `(center, context)` pair gets its own update. Let:
 - $C$ be the text corpus of words $w_1, w_2, \dots, w_{|C|}$,
@@ -196,7 +196,7 @@ Cosine similarity ranges from $-1$ (opposite) through $0$ (unrelated) to $+1$ (i
 **Worked example (vector analogy).** Take five toy 2-D vectors:
 - `king` $= [0.8, 0.9]$, `man` $= [0.8, 0.2]$, `woman` $= [0.2, 0.2]$, `queen` $= [0.2, 0.9]$, `apple` $= [0.9, -0.5]$.
 
-Compute the shift `king - man + woman`:
+Compute the shift $\text{king} - \text{man} + \text{woman}$:
 $$[0.8 - 0.8 + 0.2,\;\; 0.9 - 0.2 + 0.2] = [0.2,\; 0.9].$$
 
 Compare that resulting vector $p = [0.2, 0.9]$ with `queen` and `apple`:
@@ -363,7 +363,7 @@ $$h_i^{(0)} = E_{\text{token}}(w_i) + E_{\text{segment}}(s_i) + E_{\text{positio
 <text x="580" y="216" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">P6</text>
 <text x="652" y="216" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">P7</text>
 <text x="400" y="250" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">Each column sums three vectors of equal size d</text>
-</svg><figcaption>BERT adds token, segment, and positional embeddings element by element at every position. Adding instead of concatenating keeps the input width fixed at d.</figcaption></figure>
+</svg><figcaption>BERT adds token, segment, and positional embeddings element by element at every position. Adding instead of concatenating keeps the input width fixed at $d$.</figcaption></figure>
 
 **Worked example.** Suppose $d = 3$ and you compute the input vector for `"cat"` at position $2$ inside sentence `A`:
 - $E_{\text{token}}(\text{"cat"}) = [0.5,\; -0.3,\; 0.8]$
@@ -391,11 +391,11 @@ There are 9 tokens (positions 0 through 8). Positions 0 to 4 (`[CLS]`, `speech`,
 $$\mathcal{L} = \mathcal{L}_{\text{MLM}} + \mathcal{L}_{\text{NSP}}.$$
 
 1. **Masked Language Modeling (MLM).** In each sequence, randomly select $15\%$ of the tokens as prediction targets. Cross-entropy loss $\mathcal{L}_{\text{MLM}}$ is computed **only at those selected positions** (the remaining $85\%$ are untouched and contribute no MLM loss). Among the selected $15\%$:
-   - **$80\%$** are replaced with the special token `[MASK]`,
-   - **$10\%$** are replaced with a random token from the vocabulary,
-   - **$10\%$** are left unchanged.
+   - **80%** are replaced with the special token `[MASK]`,
+   - **10%** are replaced with a random token from the vocabulary,
+   - **10%** are left unchanged.
 
-   **Why not replace all $15\%$ with `[MASK]`?** During fine-tuning and real-world inference, the token `[MASK]` **never appears**. If BERT only ever predicted hidden `[MASK]` slots, it would learn to concentrate its reasoning on `[MASK]` positions and build weaker representations for real visible words. Leaving $10\%$ unchanged reduces that **pre-training to fine-tuning mismatch** by forcing BERT to preserve accurate contextual vectors for real observed tokens too. Replacing $10\%$ with random words stops the model from lazily trusting whatever token sits in the slot.
+   **Why not replace all 15% with `[MASK]`?** During fine-tuning and real-world inference, the token `[MASK]` **never appears**. If BERT only ever predicted hidden `[MASK]` slots, it would learn to concentrate its reasoning on `[MASK]` positions and build weaker representations for real visible words. Leaving $10\%$ unchanged reduces that **pre-training to fine-tuning mismatch** by forcing BERT to preserve accurate contextual vectors for real observed tokens too. Replacing $10\%$ with random words stops the model from lazily trusting whatever token sits in the slot.
 
 2. **Next Sentence Prediction (NSP).** Feed sentence pairs `(A, B)` formatted as `[CLS] A [SEP] B [SEP]`. Half the time ($50\%$), `B` genuinely follows `A` in the document (label `IsNext`). The other half ($50\%$), `B` is drawn randomly from a different document (label `NotNext`). A binary classifier on the final `[CLS]` representation produces $\mathcal{L}_{\text{NSP}}$.
 
@@ -558,7 +558,7 @@ Two common alternatives for $\mathcal{L}_{\text{align}}$ work as well:
 - Cosine distance: $\sum_{(w_e, w_f) \in D} \bigl(1 - \cos(v_{w_e}, v_{w_f})\bigr)$.
 - A learned linear mapping $W$: $\sum_{(w_e, w_f) \in D} \|W v_{w_e} - v_{w_f}\|_2^2$ (or cross-lingual Skip-gram terms predicting $w_f$ from $w_e$ and vice versa).
 
-**Worked example.** Take 2-D vectors for two translation pairs, `D = {("cat", "chat"), ("dog", "chien")}`:
+**Worked example.** Take 2-D vectors for two translation pairs, $D = \{(\text{"cat"}, \text{"chat"}),\, (\text{"dog"}, \text{"chien"})\}$:
 - English: $v_{\text{cat}} = [1.0, 0.0]$, $\;v_{\text{dog}} = [0.9, 0.2]$.
 - French (unaligned, rotated $90^\circ$ counterclockwise): $v_{\text{chat}} = [0.0, 1.0]$, $\;v_{\text{chien}} = [-0.2, 0.9]$.
 
@@ -649,7 +649,7 @@ For **MLM expected-count questions**, write the selection count first ($N \times
 - **Distributional hypothesis**: The idea that words occurring in similar surrounding contexts tend to have similar meanings.
 - **CBOW**: A Word2Vec objective that averages surrounding context vectors to predict the masked center word.
 - **Skip-gram**: A Word2Vec objective that takes a center word and predicts each surrounding context word within a window.
-- **Negative sampling**: A training shortcut that replaces full-vocabulary softmax with binary sigmoid checks on one true pair and K random noise words.
+- **Negative sampling**: A training shortcut that replaces full-vocabulary softmax with binary sigmoid checks on one true pair and $K$ random noise words.
 - **Cosine similarity**: The normalized dot product between two vectors, measuring how closely they point in the same direction.
 - **Static embedding**: A representation that assigns one fixed vector to each word type regardless of the sentence it appears in.
 - **Polysemy**: A word having multiple unrelated meanings under the same spelling, such as river bank and money bank.

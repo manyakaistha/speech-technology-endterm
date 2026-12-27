@@ -165,7 +165,7 @@ The sharp step `[0, 2, 2, 2, 2, 2, 0]` becomes a gentle hill `[0.16, 1.08, 2.00,
 <text x="652" y="122" fill="#bebaca" font-size="15" text-anchor="end">Hamming tapers</text>
 <text x="652" y="142" fill="#bebaca" font-size="15" text-anchor="end">edges to 0.08</text>
 <text x="652" y="162" fill="#bebaca" font-size="15" text-anchor="end">to cut leakage</text>
-</svg><figcaption>Overlapping Hamming windows of length L = 25 ms advance by a hop of H = 10 ms (160 samples at 16 kHz), so each adjacent frame shares 15 ms (60%) of audio and edges taper smoothly instead of cutting abruptly.</figcaption></figure>
+</svg><figcaption>Overlapping Hamming windows of length $L = 25\text{ ms}$ advance by a hop of $H = 10\text{ ms}$ (160 samples at 16 kHz), so each adjacent frame shares 15 ms (60%) of audio and edges taper smoothly instead of cutting abruptly.</figcaption></figure>
 
 :::check A 200 ms clip is sampled at 8000 Hz. Using a 25 ms frame and a 10 ms hop with no padding, how many frames do you get?
 Convert to samples first: $N = 8000 \times 0.200 = 1600$, $L = 8000 \times 0.025 = 200$, and $H = 8000 \times 0.010 = 80$. Then $\lfloor (1600 - 200)/80 \rfloor + 1 = \lfloor 1400/80 \rfloor + 1 = \lfloor 17.5 \rfloor + 1 = 18$ frames.
@@ -291,10 +291,10 @@ Every major class of speech sound leaves a recognizable footprint on a spectrogr
 
 Trace the word "seat" from left to right over $0.5\text{ s}$ on a $0\text{ to }6\text{ kHz}$ schematic spectrogram:
 
-1. **First $0.13\text{ s}$ (`/s/`):** A bright speckled cloud sits above about $3.5\text{ kHz}$ with almost nothing below it. That high-frequency aperiodic noise is the unmistakable signature of `/s/`.
-2. **Next $0.19\text{ s}$ (`/i/`, as in "ee"):** The noise shuts off and three steady horizontal bars appear: a very low $F_1$ around $270\text{ Hz}$, a high $F_2$ around $2290\text{ Hz}$, and $F_3$ around $3010\text{ Hz}$. Faint vertical stripes run underneath because the vocal folds are vibrating. That wide gap between low $F_1$ and high $F_2$ identifies the vowel `/i/`.
-3. **Quiet gap ($\sim 0.08\text{ s}$):** Energy drops nearly to zero while the tongue tip presses against the alveolar ridge to seal off airflow.
-4. **Final $0.10\text{ s}$ (`/t/`):** A razor-thin vertical bar flashes across almost all frequencies at once as trapped air bursts free, followed by a brief puff of fading broadband noise (aspiration).
+1. **First** $0.13\text{ s}$ (`/s/`): A bright speckled cloud sits above about $3.5\text{ kHz}$ with almost nothing below it. That high-frequency aperiodic noise is the unmistakable signature of `/s/`.
+2. **Next** $0.19\text{ s}$ (`/i/`, as in "ee"): The noise shuts off and three steady horizontal bars appear: a very low $F_1$ around $270\text{ Hz}$, a high $F_2$ around $2290\text{ Hz}$, and $F_3$ around $3010\text{ Hz}$. Faint vertical stripes run underneath because the vocal folds are vibrating. That wide gap between low $F_1$ and high $F_2$ identifies the vowel `/i/`.
+3. **Quiet gap** ($\sim 0.08\text{ s}$): Energy drops nearly to zero while the tongue tip presses against the alveolar ridge to seal off airflow.
+4. **Final** $0.10\text{ s}$ (`/t/`): A razor-thin vertical bar flashes across almost all frequencies at once as trapped air bursts free, followed by a brief puff of fading broadband noise (aspiration).
 
 <figure><svg viewBox="0 0 700 272" role="img" aria-label="Schematic spectrogram of the word seat showing high-frequency noise for s, three formant bands for ee, a silence closure gap, and a vertical release burst for t">
 <rect x="70" y="38" width="585" height="180" fill="#24222e" stroke="#4b475c" stroke-width="1.5"/>
@@ -328,9 +328,9 @@ Trace the word "seat" from left to right over $0.5\text{ s}$ on a $0\text{ to }6
 <text x="362" y="240" fill="#eeedf3" font-size="15" text-anchor="middle">Time</text>
 <text x="655" y="240" fill="#bebaca" font-size="15" text-anchor="end">0.5 s</text>
 <text x="362" y="262" fill="#bebaca" font-size="15" text-anchor="middle">Brighter marks = stronger energy at that time and frequency</text>
-</svg><figcaption>Schematic spectrogram of the word "seat" (/s i t/): high-frequency noise for /s/, three horizontal formant bands (F1, F2, F3) for /i/, a quiet closure gap, and a sharp vertical release burst for /t/ followed by brief aspiration.</figcaption></figure>
+</svg><figcaption>Schematic spectrogram of the word "seat" (/s i t/): high-frequency noise for /s/, three horizontal formant bands ($F_1, F_2, F_3$) for /i/, a quiet closure gap, and a sharp vertical release burst for /t/ followed by brief aspiration.</figcaption></figure>
 
-:::check You inspect a spectrogram and see a 60 ms silent gap followed immediately by a sharp vertical spike across all frequencies, and then a vowel whose F1 is low and F2 is high. What sequence of sound types occurred?
+:::check You inspect a spectrogram and see a 60 ms silent gap followed immediately by a sharp vertical spike across all frequencies, and then a vowel whose $F_1$ is low and $F_2$ is high. What sequence of sound types occurred?
 A stop consonant (closure gap plus release burst, such as `/p/`, `/t/`, or `/k/`) followed by a high front vowel like `/i/` ("ee").
 :::
 
@@ -352,8 +352,8 @@ $$f = 700 \left(10^{m / 2595} - 1\right)$$
 
 Check the scaling on a $200\text{ Hz}$ gap in two places:
 
-- Low end: $200\text{ Hz} \to 283.23\text{ mel}$ and $400\text{ Hz} \to 509.38\text{ mel}$. Difference: **$226.15\text{ mel}$**.
-- High end: $4000\text{ Hz} \to 2146.06\text{ mel}$ and $4200\text{ Hz} \to 2193.03\text{ mel}$. Difference: **$46.96\text{ mel}$**.
+- Low end: $200\text{ Hz} \to 283.23\text{ mel}$ and $400\text{ Hz} \to 509.38\text{ mel}$. Difference: $226.15\text{ mel}$.
+- High end: $4000\text{ Hz} \to 2146.06\text{ mel}$ and $4200\text{ Hz} \to 2193.03\text{ mel}$. Difference: $46.96\text{ mel}$.
 
 The same $200\text{ Hz}$ step feels almost five times larger at $200\text{ Hz}$ than at $4000\text{ Hz}$. Below about $1000\text{ Hz}$ ($999.99\text{ mel}$) the scale is nearly linear; above $1000\text{ Hz}$ it flattens logarithmically.
 
@@ -370,7 +370,7 @@ To build $M$ filters covering $[f_{\min}, f_{\max}]$, you need $M + 2$ boundary 
 5. For each filter $i = 1 \dots M$, compute its weighted energy sum over the power spectrum:
    $$E_i = \sum_{k} H_i[k]\, P[k]$$
 
-Work a complete small example with **$M = 4$ filters from $0$ to $4000\text{ Hz}$** ($6$ boundary points):
+Work a complete small example with $M = 4$ **filters from** $0$ **to** $4000\text{ Hz}$ ($6$ boundary points):
 
 - $m_{\min} = 2595 \log_{10}(1 + 0/700) = 0.00\text{ mel}$.
 - $m_{\max} = 2595 \log_{10}(1 + 4000/700) = 2146.06\text{ mel}$.
@@ -523,8 +523,8 @@ Each MFCC vector describes one frozen snapshot, as if a recogniser were looking 
 
 To capture frame-to-frame motion, classical systems append first and second time derivatives:
 
-- **Delta ($\Delta$)** features measure velocity (how fast each MFCC is rising or falling around frame $t$).
-- **Delta-delta ($\Delta\Delta$)** features measure acceleration (apply the exact same formula to the $\Delta$ sequence).
+- **Delta** ($\Delta$) features measure velocity (how fast each MFCC is rising or falling around frame $t$).
+- **Delta-delta** ($\Delta\Delta$) features measure acceleration (apply the exact same formula to the $\Delta$ sequence).
 
 The standard linear-regression delta formula over a neighbourhood of $\pm N$ frames (commonly $N = 2$) is:
 
@@ -539,7 +539,7 @@ Work an example at the centre frame ($t = 2$, value $2.5$) of a single coefficie
 
 The positive slope shows that this coefficient is climbing steadily as the tongue moves.
 
-Stacking $13$ static features ($12$ MFCCs plus frame energy, or $c_0\dots c_{12}$), $13$ deltas, and $13$ delta-deltas gives the famous **$39$-dimensional MFCC feature vector** per frame ($98 \times 39$ for our $1\text{-second}$ clip).
+Stacking $13$ static features ($12$ MFCCs plus frame energy, or $c_0\dots c_{12}$), $13$ deltas, and $13$ delta-deltas gives the famous $39$-dimensional MFCC feature vector per frame ($98 \times 39$ for our $1\text{-second}$ clip).
 
 :::extra Cepstral Mean and Variance Normalisation (CMVN)
 Not asked in these papers, but common in real systems: different microphones and rooms multiply the signal by a fixed frequency filter, which adds a constant offset to every log-mel bin and every MFCC across an utterance. Subtracting the utterance mean from each MFCC dimension (and often dividing by its standard deviation) removes that constant microphone tilt so the features depend on the speaker's sounds rather than the recording channel.
@@ -560,7 +560,7 @@ If MFCCs were engineered so carefully, why do modern deep-learning speech recogn
 Go back to the two reasons the DCT existed:
 
 1. **Diagonal-covariance HMM-GMMs needed uncorrelated features.** Neural networks have learned weight matrices in their very first layer that combine correlated inputs effortlessly. They do not need the DCT to decorrelate anything.
-2. **Keeping only $13$ coefficients threw away detail.** The DCT compresses and discards higher-quefrency structure. With abundant data and GPU compute, neural models prefer to keep the full resolution and decide for themselves which cues matter.
+2. **Keeping only** $13$ **coefficients threw away detail.** The DCT compresses and discards higher-quefrency structure. With abundant data and GPU compute, neural models prefer to keep the full resolution and decide for themselves which cues matter.
 
 Most modern speech models therefore stop right after **step 6** and take **log-mel filterbank energies** (commonly $40$ to $80$ mel bins per frame, often without deltas because CNNs and attention already see multiple neighbouring frames at once). Better still, adjacent mel bins sit in frequency order, which lets 2-D convolutions slide small detectors across both time and frequency just like on a photograph.
 
@@ -568,7 +568,7 @@ And newer **self-supervised** models (such as wav2vec 2.0 and HuBERT, ahead in l
 
 | Feature representation | Pipeline stop point | Typical size per frame | Main strength | Main drawback |
 |---|---|---|---|---|
-| **MFCC + $\Delta, \Delta\Delta$** | Step 7 + derivatives | $39$ | Compact, roughly uncorrelated, ideal for HMM-GMM | Discards fine spectral detail; DCT scrambles local frequency order |
+| **MFCC** + $\Delta, \Delta\Delta$ | Step 7 + derivatives | $39$ | Compact, roughly uncorrelated, ideal for HMM-GMM | Discards fine spectral detail; DCT scrambles local frequency order |
 | **Log-mel filterbank** | Step 6 | $40\text{ to }80$ | Preserves time-frequency image structure; standard for neural ASR and TTS | Correlated adjacent bins (bad for diagonal GMMs) |
 | **Raw waveform** | Before step 1 | $16{,}000$ samples/s | Learns task-specific filters end to end (phase kept) | Needs large datasets and heavy compute |
 
@@ -578,7 +578,7 @@ Adjacent log-mel bins correspond to neighbouring frequency bands, so local forma
 
 ## What gets asked
 
-This summary covers six end terms and seven quizzes. Features did not appear in the end terms directly: they carry $0$ of $50$ marks in the two recent end terms (May 2025 and January 2026) and $0$ of $160$ marks in the four older end terms (2022 and 2023), plus **$11$ marks** across the seven quizzes. That is a small sample, so treat these weights as past observations rather than a guarantee of what appears next.
+This summary covers six end terms and seven quizzes. Features did not appear in the end terms directly: they carry $0$ of $50$ marks in the two recent end terms (May 2025 and January 2026) and $0$ of $160$ marks in the four older end terms (2022 and 2023), plus **11 marks** across the seven quizzes. That is a small sample, so treat these weights as past observations rather than a guarantee of what appears next.
 
 | Question pattern | Where it appeared | Marks |
 |---|---|---|
@@ -628,7 +628,7 @@ The question on why the STFT is needed offered both "quasi-stationary" and "non-
 - **Window trade-off:** long window = narrowband = good frequency detail ($1/T_w$), poor time detail; short window = wideband = sharp bursts and clear formant bands, poor frequency detail.
 - **Mel filterbank** pools power with overlapping triangles spaced linearly in $m = 2595\log_{10}(1 + f/700)$: narrow below $1\text{ kHz}$, wide above.
 - **Log** matches human loudness and turns source $\times$ filter into source $+$ filter; **DCT** decorrelates features and separates smooth envelope (low coefficients) from fast ripple (high coefficients).
-- Keeping $12\text{ MFCCs} + \text{energy}$ (or $c_0\dots c_{12}$) plus $\Delta$ and $\Delta\Delta$ yields **$39$ features/frame** for HMM-GMM; modern neural models usually stop earlier at **40 to 80 log-mel bins**.
+- Keeping $12\text{ MFCCs} + \text{energy}$ (or $c_0\dots c_{12}$) plus $\Delta$ and $\Delta\Delta$ yields **39 features/frame** for HMM-GMM; modern neural models usually stop earlier at **40 to 80 log-mel bins**.
 
 ## Key terms
 

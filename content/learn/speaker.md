@@ -153,7 +153,7 @@ Notice how the total context reaches 15 frames at `frame3`. `frame1` looks 2 fra
   <text x="142" y="148" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">Frame level (varies with T)</text>
   <line x1="16" y1="128" x2="268" y2="128" stroke="#4b475c" stroke-width="1.2"/>
   <text x="413" y="24" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">Segment level (fixed size regardless of T)</text>
-</svg><figcaption>The x-vector architecture from Snyder et al. (2018). Frame layers grow context to 15 frames and output 1500 features per frame; statistics pooling collapses time T into a 3000-number vector; segment6 yields the 512-number x-vector before ReLU.</figcaption></figure>
+</svg><figcaption>The x-vector architecture from Snyder et al. (2018). Frame layers grow context to 15 frames and output 1500 features per frame; statistics pooling collapses time $T$ into a 3000-number vector; segment6 yields the 512-number x-vector before ReLU.</figcaption></figure>
 
 ### Statistics pooling by hand
 
@@ -218,10 +218,10 @@ Here $\mathbf{e} \cdot \mathbf{t} = \sum_i e_i t_i$ is the dot product and $\|\m
 
 Work through a small 3-D example with enrolled vector $\mathbf{e} = [3, 4, 0]$. Its norm is $\|\mathbf{e}\| = \sqrt{3^2 + 4^2 + 0^2} = \sqrt{25} = 5$.
 
-- **Test clip A (same speaker), $\mathbf{t}_A = [4, 3, 0]$:** norm is $5$, dot product is $3(4) + 4(3) + 0(0) = 24$, so $s = 24 / (5 \times 5) = 0.96$.
-- **Test clip B (different speaker), $\mathbf{t}_B = [0, 3, 4]$:** norm is $5$, dot product is $3(0) + 4(3) + 0(4) = 12$, so $s = 12 / (5 \times 5) = 0.48$.
-- **Test clip C (unrelated), $\mathbf{t}_C = [4, -3, 0]$:** norm is $5$, dot product is $12 - 12 + 0 = 0$, so $s = 0.00$.
-- **Test clip D (scaled copy), $\mathbf{t}_D = [6, 8, 0]$:** norm is $10$, dot product is $18 + 32 = 50$, so $s = 50 / (5 \times 10) = 1.00$. Notice the raw dot product (50) is more than double clip A's (24), but cosine correctly marks the exact same direction as $1.00$.
+- **Test clip A (same speaker)**, $\mathbf{t}_A = [4, 3, 0]$: norm is $5$, dot product is $3(4) + 4(3) + 0(0) = 24$, so $s = 24 / (5 \times 5) = 0.96$.
+- **Test clip B (different speaker)**, $\mathbf{t}_B = [0, 3, 4]$: norm is $5$, dot product is $3(0) + 4(3) + 0(4) = 12$, so $s = 12 / (5 \times 5) = 0.48$.
+- **Test clip C (unrelated)**, $\mathbf{t}_C = [4, -3, 0]$: norm is $5$, dot product is $12 - 12 + 0 = 0$, so $s = 0.00$.
+- **Test clip D (scaled copy)**, $\mathbf{t}_D = [6, 8, 0]$: norm is $10$, dot product is $18 + 32 = 50$, so $s = 50 / (5 \times 10) = 1.00$. Notice the raw dot product (50) is more than double clip A's (24), but cosine correctly marks the exact same direction as $1.00$.
 
 ### PLDA in plain words
 
@@ -278,7 +278,7 @@ Try several thresholds $\tau$ (accept if $s \ge \tau$):
 | $0.20$ | 5 | 0 | 4 | 1 | 80% | 0% |
 | $0.40$ | 5 | 0 | 2 | 3 | 40% | 0% |
 | $0.45$ | 4 | 1 | 2 | 3 | 40% | 20% |
-| **$0.55$** | **4** | **1** | **1** | **4** | **20%** | **20%** |
+| **0.55** | **4** | **1** | **1** | **4** | **20%** | **20%** |
 | $0.60$ | 3 | 2 | 1 | 4 | 20% | 40% |
 | $0.70$ | 2 | 3 | 0 | 5 | 0% | 60% |
 | $0.80$ | 1 | 4 | 0 | 5 | 0% | 80% |
@@ -302,7 +302,7 @@ Why not report raw accuracy? Suppose a bank gets 99 impostors for every 1 genuin
     <text x="358" y="176" text-anchor="middle" fill="#eeedf3" font-family="inherit" font-size="15">FAR</text>
   </g>
   <text x="355" y="224" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">Similarity score s (lower scores reject, higher scores accept)</text>
-</svg><figcaption>Overlapping impostor and genuine score curves drawn as matching Gaussians. Scores at or above τ are accepted, creating FAR on the impostor tail. Scores below τ are rejected, creating FRR on the genuine tail. Moving τ left or right trades one error for the other; EER sits at the midpoint where both tail areas are equal.</figcaption></figure>
+</svg><figcaption>Overlapping impostor and genuine score curves drawn as matching Gaussians. Scores at or above $\tau$ are accepted, creating FAR on the impostor tail. Scores below $\tau$ are rejected, creating FRR on the genuine tail. Moving $\tau$ left or right trades one error for the other; EER sits at the midpoint where both tail areas are equal.</figcaption></figure>
 
 Slide the threshold in the widget below and watch FAR and FRR trade places. Then increase how well the model separates people and notice how EER shrinks.
 
@@ -329,7 +329,7 @@ Compute normDCF on our same ten trials with $C_{\text{miss}} = 1$, $C_{\text{fa}
 
 When impostors dominate, the optimal threshold shifts **higher** than the EER threshold to cut down false accepts.
 
-:::check A voice-unlock system lowers its threshold τ so fewer real owners get rejected. What happens to FRR and FAR?
+:::check A voice-unlock system lowers its threshold $\tau$ so fewer real owners get rejected. What happens to FRR and FAR?
 FRR decreases because more genuine scores clear the lower bar, while FAR increases because more impostor scores clear it too.
 :::
 
@@ -391,10 +391,10 @@ You score a diarization timeline with **Diarization Error Rate (DER)**. First fi
 
 $$\mathrm{DER} = \frac{T_{\text{miss}} + T_{\text{fa}} + T_{\text{conf}}}{T_{\text{total}}}$$
 
-- **$T_{\text{miss}}$ (missed speech):** reference has speech, system predicts silence (or misses one speaker during overlap).
-- **$T_{\text{fa}}$ (false alarm):** reference is silent, system predicts speech.
-- **$T_{\text{conf}}$ (speaker confusion):** reference has speech from Alice, system predicts speech from Bob.
-- **$T_{\text{total}}$:** total duration of reference speech summed across all speakers (so 2 s of two-person overlap counts as 4 s of speaker time).
+- $T_{\text{miss}}$ **(missed speech):** reference has speech, system predicts silence (or misses one speaker during overlap).
+- $T_{\text{fa}}$ **(false alarm):** reference is silent, system predicts speech.
+- $T_{\text{conf}}$ **(speaker confusion):** reference has speech from Alice, system predicts speech from Bob.
+- $T_{\text{total}}$: total duration of reference speech summed across all speakers (so 2 s of two-person overlap counts as 4 s of speaker time).
 
 Many benchmarks add a small **forgiveness collar** (often $0.25$ s around reference boundaries) so tiny timing disagreements do not dominate the score, though overlap-aware evaluations sometimes use a 0 s collar.
 
@@ -513,8 +513,8 @@ Type different error values into the widget below and watch PIT switch which mat
 ### Critical detail: utterance-level, cost $O(C!)$, and unknown speaker counts
 
 Two practical rules matter here:
-1. **Pick $\phi$ once per utterance, never per frame.** Frame-level permutation lets slot 1 track Alice at $t=1$ and jump to Bob at $t=2$ with zero penalty, destroying speaker consistency.
-2. **Complexity grows as $O(C!)$.** Checking 2 speakers needs $2! = 2$ permutations, 3 speakers needs $6$, and 4 speakers needs $24$. By 6 speakers you already have $720$ permutations, so basic EEND works best for small $C$.
+1. **Pick** $\phi$ **once per utterance, never per frame.** Frame-level permutation lets slot 1 track Alice at $t=1$ and jump to Bob at $t=2$ with zero penalty, destroying speaker consistency.
+2. **Complexity grows as** $O(C!)$. Checking 2 speakers needs $2! = 2$ permutations, 3 speakers needs $6$, and 4 speakers needs $24$. By 6 speakers you already have $720$ permutations, so basic EEND works best for small $C$.
 
 Basic EEND also fixes the maximum number of speaker slots $C$ at design time. Later models such as **EEND-EDA** (Horiguchi et al., 2020) remove that fixed cap by feeding frame embeddings into an encoder-decoder that generates a variable number of speaker **attractor** vectors and stops when the meeting runs out of speakers.
 

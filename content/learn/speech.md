@@ -30,7 +30,7 @@ Here $|E(f)|$ is the magnitude (strength, ignoring phase) of the source at frequ
 
 **A worked example.** Suppose a voiced source produces energy only at multiples of $125\text{ Hz}$ (harmonics $k = 1, 2, \dots, 8$). As a rough model of real glottal pulses, let the source strength fall off with harmonic number as $|E(k)| = 1/k$. Suppose the vocal tract filter has a peak near $500\text{ Hz}$, giving the gains $|H(k)|$ shown below. Multiply column by column to get the output spectrum $|S(k)|$:
 
-| Harmonic $k$ | Frequency (Hz) | Source $|E(k)| = 1/k$ | Filter gain $|H(k)|$ | Output $|S(k)| = |E(k)|\cdot|H(k)|$ |
+| Harmonic $k$ | Frequency (Hz) | Source $\vert E(k)\vert = 1/k$ | Filter gain $\vert H(k)\vert$ | Output $\vert S(k)\vert = \vert E(k)\vert\cdot\vert H(k)\vert$ |
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 125 | $1.000$ | $0.20$ | $0.200$ |
 | 2 | 250 | $0.500$ | $0.35$ | $0.175$ |
@@ -158,8 +158,8 @@ Convert milliseconds to seconds: $T_0 = 0.00667\text{ s}$. Then $F_0 = 1 / 0.006
 
 **The idea in plain words.** Blow across the top of a half-full bottle, then pour out some water and blow again. Your breath has not changed, yet the resonant hum drops to a lower note because the air column inside got longer. Your vocal tract acts like a flexible air-filled tube. The peaks where that tube naturally resonates are called **formants**, and they are numbered from lowest frequency upward: $F_1, F_2, F_3$.
 
-- **Pitch ($F_0$)** comes from the **source** (how fast the vocal folds vibrate). It controls melody, tone, and whether a voice sounds high or low.
-- **Formants ($F_1, F_2, F_3$)** come from the **filter** (the shape of the vocal tract). They control which vowel you hear.
+- **Pitch** ($F_0$) comes from the **source** (how fast the vocal folds vibrate). It controls melody, tone, and whether a voice sounds high or low.
+- **Formants** ($F_1, F_2, F_3$) come from the **filter** (the shape of the vocal tract). They control which vowel you hear.
 
 **The mechanism.** You can approximate a neutral vocal tract (the relaxed "uh" vowel) as a uniform tube closed at the vocal folds and open at the lips. A tube that is closed at one end and open at the other supports standing waves whose wavelengths are odd fractions of four times the tube length $L$. So its natural resonant frequencies are:
 
@@ -175,8 +175,8 @@ Here $c$ is the speed of sound in air (about $340\text{ m/s}$), $L$ is the vocal
 
 A shorter vocal tract (smaller $L$, such as a child's) divides by a smaller number, so all formants shift higher. When you move your tongue, jaw, and lips away from that neutral tube shape, the resonances shift independently. Two rules capture most English vowels:
 
-1. **$F_1$ tracks tongue height (mouth openness) in reverse.** A **high** tongue and nearly closed mouth (as in "see" or "too") gives a **low** $F_1$ (around $270\text{ to }300\text{ Hz}$). Dropping your jaw to a **low**, open mouth (as in "ah" or "cat") raises $F_1$ (around $660\text{ to }730\text{ Hz}$).
-2. **$F_2$ tracks tongue frontness (and lip rounding).** Pushing your tongue **forward** (as in "see") shortens the front mouth cavity and gives a **high** $F_2$ (around $2290\text{ Hz}$). Pulling your tongue **back** and rounding your lips (as in "too") lowers $F_2$ sharply (around $870\text{ Hz}$).
+1. $F_1$ **tracks tongue height (mouth openness) in reverse.** A **high** tongue and nearly closed mouth (as in "see" or "too") gives a **low** $F_1$ (around $270\text{ to }300\text{ Hz}$). Dropping your jaw to a **low**, open mouth (as in "ah" or "cat") raises $F_1$ (around $660\text{ to }730\text{ Hz}$).
+2. $F_2$ **tracks tongue frontness (and lip rounding).** Pushing your tongue **forward** (as in "see") shortens the front mouth cavity and gives a **high** $F_2$ (around $2290\text{ Hz}$). Pulling your tongue **back** and rounding your lips (as in "too") lowers $F_2$ sharply (around $870\text{ Hz}$).
 
 $F_3$ and higher formants carry finer vowel colour (such as the American "r" sound, which drops $F_3$ sharply) and speaker individuality.
 
@@ -239,7 +239,7 @@ When linguists plot vowels, they flip both axes so the chart matches a side view
 <circle cx="520" cy="229" r="8" fill="#c4b2ff" stroke="#14131a" stroke-width="2"/>
 <text x="534" y="226" fill="#eeedf3" font-family="inherit" font-size="16" font-weight="600">/a/ "ah"</text>
 <text x="534" y="245" fill="#bebaca" font-family="inherit" font-size="15">(730, 1090)</text>
-</svg><figcaption>Vowel space plotted with flipped axes so the corner positions match a side view of the tongue inside the mouth. Notice /i/ and /u/ share low F1 (closed mouth) but sit far apart in F2.</figcaption></figure>
+</svg><figcaption>Vowel space plotted with flipped axes so the corner positions match a side view of the tongue inside the mouth. Notice /i/ and /u/ share low $F_1$ (closed mouth) but sit far apart in $F_2$.</figcaption></figure>
 
 Pick a vowel below, drag the Pitch slider from 80 to 300 Hz, and watch the purple harmonic bars move while the dashed blue formant humps stay fixed; then switch to `"s" as in see (no voice)` and confirm that the Pitch slider does nothing.
 
@@ -555,8 +555,8 @@ Because every past question here is worth 1 mark, there is no long answer skelet
 - **Basilar membrane vs eardrum.** Wrong: "the eardrum (tympanic membrane) acts as a frequency analyser." Right: the eardrum moves with the whole wave at once; the **basilar membrane** inside the cochlea splits it into frequency bands.
 - **High vs low end of the cochlea.** Wrong: "the wide end of the basilar membrane hears high frequencies." Right: the **narrow, stiff base** peaks for **high** frequencies, and the **wide, flexible apex** peaks for **low** frequencies.
 - **Pitch vs mel.** Wrong: "the psychophysical equivalent of frequency is mel." Right: the psychophysical equivalent of frequency is **pitch** (just as **loudness** is for intensity); **mel** is the unit of a perceptual pitch scale.
-- **Pitch ($F_0$) vs formants ($F_1, F_2, F_3$).** Wrong: "vowels are identified by their fundamental frequency $F_0$." Right: $F_0$ comes from the vocal-fold source and sets pitch; **formants** come from the vocal-tract filter and identify the vowel.
-- **$F_1$ axis direction.** Wrong: "high vowels like `/i/` have high $F_1$." Right: $F_1$ moves opposite to tongue height; high/close vowels (`/i/`, `/u/`) have **low** $F_1$, and low/open vowels (`/a/`, `/æ/`) have **high** $F_1$.
+- **Pitch** ($F_0$) **vs formants** ($F_1, F_2, F_3$). Wrong: "vowels are identified by their fundamental frequency $F_0$." Right: $F_0$ comes from the vocal-fold source and sets pitch; **formants** come from the vocal-tract filter and identify the vowel.
+- $F_1$ **axis direction.** Wrong: "high vowels like `/i/` have high $F_1$." Right: $F_1$ moves opposite to tongue height; high/close vowels (`/i/`, `/u/`) have **low** $F_1$, and low/open vowels (`/a/`, `/æ/`) have **high** $F_1$.
 - **Grapheme vs phoneme vs phone.** Wrong: "every letter corresponds to one phoneme." Right: written letters (graphemes) map inconsistently to abstract meaning-changing units (phonemes, in `/ /`), which are spoken as concrete physical sounds (phones, in `[ ]`).
 
 ## Quick recap

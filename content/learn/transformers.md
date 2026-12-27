@@ -214,7 +214,7 @@ Keep the parameter-sharing rule crisp:
 <text x="623" y="165" text-anchor="middle" fill="#eeedf3" font-family="inherit" font-size="15">Output</text>
 <text x="623" y="185" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">T &#215; d_model</text>
 <text x="350" y="313" text-anchor="middle" fill="#bebaca" font-family="inherit" font-size="15">Each head has its own W_Q, W_K, W_V (shared across token positions)</text>
-</svg><figcaption>Multi-head self-attention runs h smaller attention heads in parallel, joins their outputs side by side, and mixes them with W_O back to d_model.</figcaption></figure>
+</svg><figcaption>Multi-head self-attention runs $h$ smaller attention heads in parallel, joins their outputs side by side, and mixes them with $W^O$ back to $d_{\text{model}}$.</figcaption></figure>
 
 **Worked example.** Take $T = 2$ tokens, $d_{\text{model}} = 4$, and $h = 2$ heads, so $d_k = d_v = 2$. Let:
 
@@ -357,14 +357,14 @@ Step 2 takes $h_1$ as input, step 3 takes $h_2$, and so on. Sequence order is ba
 
 **The idea.** Since a Transformer treats its inputs symmetrically, stamp a unique position vector onto every token embedding before the first layer. **Positional encoding** uses sine and cosine waves of different speeds, like the hands of a clock: the fast hand changes every step and distinguishes neighbours, while the slow hand barely moves and distinguishes early positions from late ones.
 
-**The mechanism.** Add a vector $PE_{pos} \in \mathbb{R}^{d_{\text{model}}}$ directly to the embedding at integer position $pos = 0, 1, 2, \dots$. In the original Transformer, even coordinates use sine and odd coordinates use cosine:
+**The mechanism.** Add a vector $\text{PE}_{\text{pos}} \in \mathbb{R}^{d_{\text{model}}}$ directly to the embedding at integer position $\text{pos} = 0, 1, 2, \dots$. In the original Transformer, even coordinates use sine and odd coordinates use cosine:
 
-$$PE_{(pos,\; 2i)} = \sin\!\left(\frac{pos}{10000^{2i / d_{\text{model}}}}\right), \qquad PE_{(pos,\; 2i+1)} = \cos\!\left(\frac{pos}{10000^{2i / d_{\text{model}}}}\right),$$
+$$\text{PE}_{(\text{pos},\; 2i)} = \sin\!\left(\frac{\text{pos}}{10000^{2i / d_{\text{model}}}}\right), \qquad \text{PE}_{(\text{pos},\; 2i+1)} = \cos\!\left(\frac{\text{pos}}{10000^{2i / d_{\text{model}}}}\right),$$
 
 where $i = 0, 1, \dots, d_{\text{model}}/2 - 1$ indexes the frequency pair. Three reasons designers picked sinusoids:
 1. Every value stays bounded between $-1$ and $+1$, so adding it will not swamp the learned embedding.
-2. There are no extra position parameters to limit sequence length; the formula works for any integer $pos$.
-3. For any fixed offset $\Delta$, $PE_{pos + \Delta}$ is a fixed rotation (linear function) of $PE_{pos}$ by the angle-addition rules for $\sin$ and $\cos$. That makes it easy for attention to learn relative offsets such as "two frames earlier".
+2. There are no extra position parameters to limit sequence length; the formula works for any integer $\text{pos}$.
+3. For any fixed offset $\Delta$, $\text{PE}_{\text{pos} + \Delta}$ is a fixed rotation (linear function) of $\text{PE}_{\text{pos}}$ by the angle-addition rules for $\sin$ and $\cos$. That makes it easy for attention to learn relative offsets such as "two frames earlier".
 
 (Modern Transformers also use learned positional embeddings or relative position schemes such as RoPE, which apply rotation inside $Q$ and $K$.)
 
@@ -408,15 +408,15 @@ where $i = 0, 1, \dots, d_{\text{model}}/2 - 1$ indexes the frequency pair. Thre
 - $i = 0$: $10000^{0/4} = 1$, angle rate $\omega_0 = 1$ rad per step (fast).
 - $i = 1$: $10000^{2/4} = 100$, angle rate $\omega_1 = 0.01$ rad per step (slow).
 
-Plug in $pos = 0, 1, 2$ (angles in radians):
+Plug in $\text{pos} = 0, 1, 2$ (angles in radians):
 
-| $pos$ | $\sin(pos)$ | $\cos(pos)$ | $\sin(0.01\,pos)$ | $\cos(0.01\,pos)$ |
+| $\text{pos}$ | $\sin(\text{pos})$ | $\cos(\text{pos})$ | $\sin(0.01\,\text{pos})$ | $\cos(0.01\,\text{pos})$ |
 | :---: | :---: | :---: | :---: | :---: |
 | $0$ | $0.0000$ | $1.0000$ | $0.0000$ | $1.0000$ |
 | $1$ | $0.8415$ | $0.5403$ | $0.0100$ | $1.0000$ |
 | $2$ | $0.9093$ | $-0.4161$ | $0.0200$ | $0.9998$ |
 
-Check the linear shift rule with $\Delta = 1$ on the first pair: $\sin(2) = \sin(1)\cos(1) + \cos(1)\sin(1) = 2(0.8415)(0.5403) \approx 0.9093$, and $\cos(2) = \cos(1)\cos(1) - \sin(1)\sin(1) \approx -0.4161$. The exact same $2 \times 2$ rotation matrix turns $PE_{pos}$ into $PE_{pos+1}$ at every position.
+Check the linear shift rule with $\Delta = 1$ on the first pair: $\sin(2) = \sin(1)\cos(1) + \cos(1)\sin(1) = 2(0.8415)(0.5403) \approx 0.9093$, and $\cos(2) = \cos(1)\cos(1) - \sin(1)\sin(1) \approx -0.4161$. The exact same $2 \times 2$ rotation matrix turns $\text{PE}_{\text{pos}}$ into $\text{PE}_{\text{pos}+1}$ at every position.
 
 :::check Suppose you feed the exact same word vector twice at positions $0$ and $2$ without positional encoding, and then with sinusoidal positional encoding. What happens to their inputs into layer 1?
 Without positional encoding, both rows are identical, so self-attention cannot tell which occurrence came first. With positional encoding, position $0$ adds $[0, 1, 0, 1]$ while position $2$ adds $[0.9093, -0.4161, 0.0200, 0.9998]$, giving two distinct vectors before the first projection.
@@ -443,7 +443,7 @@ $$\operatorname{LayerNorm}(z) = \gamma \odot \frac{z - \mu}{\sqrt{\sigma^2 + \ep
 3. **Position-wise feed-forward network (FFN):** runs the same two-layer MLP independently on every token position (no mixing across time):
 $$\operatorname{FFN}(x) = \max(0,\, x W_1 + b_1)\, W_2 + b_2.$$
 
-In the base Transformer, $W_1$ expands $d_{\text{model}} = 512$ up to $d_{ff} = 2048$ (four times wider), ReLU zeros out negatives, and $W_2$ projects back down to $512$. That one FFN holds $2 \times 512 \times 2048 + 2048 + 512 = 2{,}099{,}712$ weights, about twice as many as the multi-head attention layer next to it.
+In the base Transformer, $W_1$ expands $d_{\text{model}} = 512$ up to $d_{\text{ff}} = 2048$ (four times wider), ReLU zeros out negatives, and $W_2$ projects back down to $512$. That one FFN holds $2 \times 512 \times 2048 + 2048 + 512 = 2{,}099{,}712$ weights, about twice as many as the multi-head attention layer next to it.
 
 **Worked example.** Trace one 4-number token vector $x = [3, 2, 1, 0]$ when an attention sublayer outputs $\operatorname{Sublayer}(x) = [1, 2, -1, 0]$ (set $\gamma = 1$, $\beta = 0$, $\epsilon = 10^{-5}$):
 
@@ -452,7 +452,7 @@ In the base Transformer, $W_1$ expands $d_{\text{model}} = 512$ up to $d_{ff} = 
    - Mean: $\mu = (4 + 4 + 0 + 0) / 4 = 2$.
    - Variance: $\sigma^2 = \bigl((4-2)^2 + (4-2)^2 + (0-2)^2 + (0-2)^2\bigr) / 4 = 16 / 4 = 4$, so $\sigma \approx 2$.
    - Normalised vector: $\hat{z} = \frac{[4,4,0,0] - 2}{2} = [1, 1, -1, -1]$. Mean is $0$ and variance is $1$.
-3. **Tiny FFN ($d_{\text{model}} = 4 \to d_{ff} = 2 \to 4$):** use $W_1 = \begin{bmatrix}1&-1\\0&1\\1&0\\0&-1\end{bmatrix}$, $b_1 = [0, 0]$, $W_2 = \begin{bmatrix}1&0&-1&0\\0&1&0&1\end{bmatrix}$, $b_2 = [0.5, 0, 0, -0.5]$.
+3. **Tiny FFN ($d_{\text{model}} = 4 \to d_{\text{ff}} = 2 \to 4$):** use $W_1 = \begin{bmatrix}1&-1\\0&1\\1&0\\0&-1\end{bmatrix}$, $b_1 = [0, 0]$, $W_2 = \begin{bmatrix}1&0&-1&0\\0&1&0&1\end{bmatrix}$, $b_2 = [0.5, 0, 0, -0.5]$.
    - First linear: $\hat{z} W_1 + b_1 = [1+0-1+0,\; -1+1+0+1] = [0, 1]$.
    - ReLU: $\max(0, [0, 1]) = [0, 1]$.
    - Second linear: $[0, 1] W_2 + b_2 = [0, 1, 0, 1] + [0.5, 0, 0, -0.5] = [0.5, 1.0, 0.0, 0.5]$.
@@ -549,7 +549,7 @@ Now every piece sits in one picture. On a pen-and-paper exam, draw the diagram f
 <rect x="412" y="28" width="144" height="32" rx="7" fill="#24222e" stroke="#c4b2ff" stroke-width="2"/>
 <text x="484" y="49" text-anchor="middle" fill="#c4b2ff" font-family="inherit" font-size="15" font-weight="600">Softmax</text>
 <text x="484" y="17" text-anchor="middle" fill="#eeedf3" font-family="inherit" font-size="15">Next-token probabilities</text>
-</svg><figcaption>Complete Transformer encoder-decoder architecture. The decoder receives K and V from the final encoder layer and creates Q from its own previous sublayer.</figcaption></figure>
+</svg><figcaption>Complete Transformer encoder-decoder architecture. The decoder receives $K$ and $V$ from the final encoder layer and creates $Q$ from its own previous sublayer.</figcaption></figure>
 
 Original **base Transformer** sizes (Vaswani et al., 2017):
 
@@ -559,7 +559,7 @@ Original **base Transformer** sizes (Vaswani et al., 2017):
 | Model width $d_{\text{model}}$ | $512$ | Embedding and residual stream size |
 | Attention heads $h$ | $8$ | Parallel heads per attention sublayer |
 | Per-head width $d_k = d_v$ | $64$ | $d_{\text{model}} / h = 512 / 8$ |
-| FFN inner width $d_{ff}$ | $2048$ | $4 \times d_{\text{model}}$ hidden dimension |
+| FFN inner width $d_{\text{ff}}$ | $2048$ | $4 \times d_{\text{model}}$ hidden dimension |
 
 Remember why the target input says **shifted right**. To predict `"the cat sat"`, the decoder receives `"<s> the cat"` so position 1 predicts `"the"`, position 2 predicts `"cat"`, and position 3 predicts `"sat"`.
 

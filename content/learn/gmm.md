@@ -29,7 +29,7 @@ Here is why both steps always help:
 
 Since there are only finitely many ways to partition $N$ points into $K$ groups, k-means is **guaranteed to stop**. However, $J$ is non-convex (it has valleys of different depths). Different starting centroids can drop you into a **local minimum** (better than any single-step tweak, yet worse than another partition) instead of the **global minimum** (the lowest $J$ possible).
 
-:::note How to pick K and handle empty clusters
+:::note How to pick $K$ and handle empty clusters
 K-means does not choose $K$ for you. In practice, people run it for several values of $K$, plot final inertia $J$ against $K$, and look for an **elbow** where adding more clusters stops giving big drops in error. If a cluster ever receives zero points during assignment, standard implementations re-initialise that centroid to a data point (for example, the point farthest from its current centroid) rather than shrinking $K$. Because starting seeds matter, people also run k-means multiple times with different random seeds and keep the run with the lowest $J$.
 :::
 
@@ -144,8 +144,8 @@ Try stepping through the default bad starting centres `1, 1; 2, 1` below and wat
 
 {{widget:kmeans}}
 
-:::check On a cluster containing {2, 4, 6}, someone places the centroid at 5 instead of the mean 4. Does squared error J go up or down, and by how much?
-It goes up by 3. At the mean 4, squared error is (2-4)² + (4-4)² + (6-4)² = 4 + 0 + 4 = 8. At 5, it is (2-5)² + (4-5)² + (6-5)² = 9 + 1 + 1 = 11. Any shift away from the mean increases squared error by N times the shift squared (here 3 × 1² = 3).
+:::check On a cluster containing $\{2, 4, 6\}$, someone places the centroid at 5 instead of the mean 4. Does squared error $J$ go up or down, and by how much?
+It goes up by 3. At the mean 4, squared error is $(2-4)^2 + (4-4)^2 + (6-4)^2 = 4 + 0 + 4 = 8$. At 5, it is $(2-5)^2 + (4-5)^2 + (6-5)^2 = 9 + 1 + 1 = 11$. Any shift away from the mean increases squared error by $N$ times the shift squared (here $3 \times 1^2 = 3$).
 :::
 
 {{pyq:M25Q1_6}}
@@ -177,11 +177,11 @@ Note a subtle edge case: if a centroid equals $0$, multiplying by $(1 \pm \epsil
 
 **Worked example.** Design a 2-codevector codebook with one iteration of LBG on $X = \{1, 3, 5, 11, 13, 15\}$ using $\epsilon = 0.1$.
 
-1. **Global mean ($M = 1$):**
+1. **Global mean** ($M = 1$):
    $$\mu = \frac{1 + 3 + 5 + 11 + 13 + 15}{6} = \frac{48}{6} = 8.0.$$
    For comparison, the initial MSE distortion around $8.0$ is:
    $$D_0 = \frac{7^2 + 5^2 + 3^2 + 3^2 + 5^2 + 7^2}{6} = \frac{49 + 25 + 9 + 9 + 25 + 49}{6} = \frac{166}{6} \approx 27.6667.$$
-2. **Split ($\epsilon = 0.1$):**
+2. **Split** ($\epsilon = 0.1$):
    $$c_1 = 8.0(1 + 0.1) = 8.8, \qquad c_2 = 8.0(1 - 0.1) = 7.2.$$
 3. **Reassign to the nearest centroid:** the midpoint between $7.2$ and $8.8$ is $8.0$.
 
@@ -258,8 +258,8 @@ Note a subtle edge case: if a centroid equals $0$, multiplying by $(1 \pm \epsil
 
 Strictly speaking, LBG *without* binary splitting is the same assign-and-update loop as k-means (also known as the generalised Lloyd algorithm). In speech technology courses, comparing k-means against LBG specifically refers to **binary-splitting LBG**.
 
-:::check A speech coder uses a codebook of K = 256 codevectors. How many bits per frame are needed to send one index? Also, if a centroid at 10 splits with ε = 0.1, which copy captures the point x = 9.5?
-8 bits per frame, because log₂(256) = 8. Splitting 10 by ±10% gives c₁ = 11.0 and c₂ = 9.0. Since |9.5 − 9.0| = 0.5 is smaller than |9.5 − 11.0| = 1.5, the lower copy c₂ = 9.0 captures x = 9.5.
+:::check A speech coder uses a codebook of $K = 256$ codevectors. How many bits per frame are needed to send one index? Also, if a centroid at 10 splits with $\epsilon = 0.1$, which copy captures the point $x = 9.5$?
+8 bits per frame, because $\log_2(256) = 8$. Splitting 10 by $\pm 10\%$ gives $c_1 = 11.0$ and $c_2 = 9.0$. Since $|9.5 - 9.0| = 0.5$ is smaller than $|9.5 - 11.0| = 1.5$, the lower copy $c_2 = 9.0$ captures $x = 9.5$.
 :::
 
 {{pyq:M25Q1_7}}
@@ -277,7 +277,7 @@ Strictly speaking, LBG *without* binary splitting is the same assign-and-update 
 $$\mathcal{N}(x; \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left(-\frac{(x - \mu)^2}{2\sigma^2}\right).$$
 
 Every piece of this formula has a clear job:
-- $(x - \mu)^2$ measures squared distance from the centre. Because squaring erases the sign, $\mu + d$ and $\mu - d$ always give the exact same height. That is why every Gaussian is **symmetric about its mean $\mu$**, never automatically about $0$.
+- $(x - \mu)^2$ measures squared distance from the centre. Because squaring erases the sign, $\mu + d$ and $\mu - d$ always give the exact same height. That is why every Gaussian is **symmetric about its mean** $\mu$, never automatically about $0$.
 - Dividing by $2\sigma^2$ scales distance by the spread. When variance $\sigma^2$ is large, moving away from $\mu$ hurts less, so the hill is wide and flat.
 - Putting a minus sign inside $\exp(\cdot)$ makes the curve peak at $x = \mu$ (where $e^0 = 1$) and fall smoothly toward zero in both tails, without ever touching zero.
 - Multiplying by $\frac{1}{\sqrt{2\pi\sigma^2}}$ scales the peak so the **total area under the curve equals 1**:
@@ -301,8 +301,8 @@ $$\mathcal{N}(0; 0, 0.04) = \frac{1}{\sqrt{2\pi \times 0.04}} \cdot e^0 \approx 
 
 The peak is nearly $2$, confirming that a density value can exceed $1$ while the total area remains $1$.
 
-:::check For the Gaussian N(x; 4, 9), compare p(1) and p(7) without a calculator. Also, what is the line of symmetry, and can p(4) ever exceed 1 if you shrink σ²?
-p(1) and p(7) are equal, because both sit 3 units from the mean μ = 4, and the Gaussian is symmetric about μ = 4 (not 0). Yes, p(4) = 1/√(2πσ²) grows without bound as σ² shrinks toward 0, so it easily exceeds 1 once σ² < 1/(2π) ≈ 0.159.
+:::check For the Gaussian $\mathcal{N}(x; 4, 9)$, compare $p(1)$ and $p(7)$ without a calculator. Also, what is the line of symmetry, and can $p(4)$ ever exceed 1 if you shrink $\sigma^2$?
+$p(1)$ and $p(7)$ are equal, because both sit 3 units from the mean $\mu = 4$, and the Gaussian is symmetric about $\mu = 4$ (not 0). Yes, $p(4) = 1/\sqrt{2\pi\sigma^2}$ grows without bound as $\sigma^2$ shrinks toward 0, so it easily exceeds 1 once $\sigma^2 < 1/(2\pi) \approx 0.159$.
 :::
 
 ## Mixing Gaussians into a GMM
@@ -384,14 +384,14 @@ Look at what happened. Component 1 has more than double the weight ($0.7$ vs $0.
   <text x="462" y="78" fill="#c4b2ff" font-size="15">0.7 &middot; N(2, 1) narrow</text>
   <line x1="420" y1="99" x2="452" y2="99" stroke="#7fd6e0" stroke-width="2.2" stroke-dasharray="7,5"/>
   <text x="462" y="104" fill="#7fd6e0" font-size="15">0.3 &middot; N(6, 4) wide</text>
-</svg><figcaption>At x = 4, the wider tail of component 2 nearly balances the larger weight of component 1, so both share x almost equally.</figcaption></figure>
+</svg><figcaption>At $x = 4$, the wider tail of component 2 nearly balances the larger weight of component 1, so both share $x$ almost equally.</figcaption></figure>
 
 Enter the worked example numbers below (`x = 4`, weight `0.7`, mean 1 `2`, variance 1 `1`, mean 2 `6`, variance 2 `4`) and confirm the shares match $0.510$ and $0.490$. Then slowly raise variance 2 to `9` and watch the wider curve take over far from its peak.
 
 {{widget:gmm}}
 
-:::check A point sits halfway between μ₁ = 3 and μ₂ = 7. Both components have variance 2, while π₁ = 0.25 and π₂ = 0.75. What is the responsibility of component 1?
-It is 0.25. Because the point is equally far from both means and both variances match, N(5; 3, 2) and N(5; 7, 2) are equal and cancel out of Bayes' rule, leaving π₁ / (π₁ + π₂) = 0.25 / 1 = 0.25.
+:::check A point sits halfway between $\mu_1 = 3$ and $\mu_2 = 7$. Both components have variance 2, while $\pi_1 = 0.25$ and $\pi_2 = 0.75$. What is the responsibility of component 1?
+It is 0.25. Because the point is equally far from both means and both variances match, $\mathcal{N}(5; 3, 2)$ and $\mathcal{N}(5; 7, 2)$ are equal and cancel out of Bayes' rule, leaving $\pi_1 / (\pi_1 + \pi_2) = 0.25 / 1 = 0.25$.
 :::
 
 {{pyq:S22_7}}
@@ -429,8 +429,8 @@ Now compute $\log L$ both ways:
 
 Both match. If you wrongly pushed $\ln$ inside the inner sum, you would get $\ln(0.169380) + \ln(0.019428) + \ln(0.037794) + \ln(0.036296) \approx -12.3083$, completely wrong.
 
-:::check Model A gives a log-likelihood of −12.4 on your speech frames and Model B gives −8.1. Which model fits better, and why are both numbers negative?
-Model B fits better because −8.1 > −12.4 (the higher, less negative log-likelihood means a larger likelihood L). Both are negative whenever the individual densities p(x) are below 1, since ln(p) < 0 for 0 < p < 1.
+:::check Model A gives a log-likelihood of $-12.4$ on your speech frames and Model B gives $-8.1$. Which model fits better, and why are both numbers negative?
+Model B fits better because $-8.1 > -12.4$ (the higher, less negative log-likelihood means a larger likelihood $L$). Both are negative whenever the individual densities $p(x)$ are below 1, since $\ln(p) < 0$ for $0 < p < 1$.
 :::
 
 {{pyq:S22_1}}
@@ -511,8 +511,8 @@ Step 3: mu=[1.5, 7.5], var=[0.25, 0.25], ll=-5.676
 2. Each mean moves toward the weighted centre of the points that strongly favour it.
 3. $\pi_0^{\text{new}} = \frac{1}{N}\sum_i r_{i0}$ is the average responsibility for component $0$, so it increases if more than half the points lie closer to $\mu_0$ and decreases if fewer than half do.
 
-:::check In a 6-point dataset, 5 points sit near μ₀ and 1 point sits far away near μ₁. Starting at π₀ = 0.5 with equal moderate variances, will π₀ increase or decrease on the next M-step, and roughly toward what value?
-It will increase, moving from 0.5 toward roughly 5/6 ≈ 0.833. Five of the six points give most of their responsibility to component 0, so the average responsibility π₀ⁿᵉʷ = (1/6) Σ rᵢ₀ rises well above 0.5.
+:::check In a 6-point dataset, 5 points sit near $\mu_0$ and 1 point sits far away near $\mu_1$. Starting at $\pi_0 = 0.5$ with equal moderate variances, will $\pi_0$ increase or decrease on the next M-step, and roughly toward what value?
+It will increase, moving from 0.5 toward roughly $5/6 \approx 0.833$. Five of the six points give most of their responsibility to component 0, so the average responsibility $\pi_0^{\text{new}} = (1/6) \sum r_{i0}$ rises well above 0.5.
 :::
 
 {{pyq:S22Q1_5}}
@@ -594,11 +594,11 @@ This table covers six end terms and seven quizzes. In the two recent end terms (
 | Comparing k-means and GMM centres | September 2022 Quiz 1 | 3 |
 | Direction of means and weight in an EM step | September 2022 Quiz 1 | 3 |
 | Comparing k-means and LBG for vector quantisation | September 2022 Quiz 1 | 3 |
-| K-means facts (fixed K, local vs global minimum) | September 2022 Quiz 1 (two questions) | 1 each |
+| K-means facts (fixed $K$, local vs global minimum) | September 2022 Quiz 1 (two questions) | 1 each |
 
 ## How to write the answer
 
-**Skeleton 1: GMM density $p(x)$ and component posterior by hand (5 marks)**
+**Skeleton 1: GMM density** $p(x)$ **and component posterior by hand (5 marks)**
 1. List the given values clearly: $x$, and for each component $k$, write $\mu_k$, $\sigma_k^2$ (careful not to confuse variance $\sigma^2$ with standard deviation $\sigma$), and weight $w_k$ (or $\pi_k$). Check that $\sum w_k = 1$.
 2. Evaluate each raw Gaussian separately using $\mathcal{N}(x; \mu_k, \sigma_k^2) = \frac{1}{\sqrt{2\pi\sigma_k^2}}\exp\!\left(-\frac{(x-\mu_k)^2}{2\sigma_k^2}\right)$, showing the fraction inside the exponent before plugging in numbers.
 3. Multiply each density by its own weight: $w_k \mathcal{N}(x; \mu_k, \sigma_k^2)$.

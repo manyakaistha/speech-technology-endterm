@@ -101,7 +101,7 @@ Look at the complete pipeline of **FastSpeech 1**:
 
 1. Convert input text into a sequence of $m$ **phonemes** (using a vocabulary of 51 symbols including punctuation in FastSpeech 1).
 2. Embed each phoneme into a vector and add sinusoidal **positional encodings** from [Transformers](learn-transformers.html), because self-attention has no built-in sense of order.
-3. Pass the sequence through an **FFT Encoder**: a stack of $N$ **Feed-Forward Transformer (FFT) blocks** producing hidden vectors $\mathcal{H}_{pho} = [h_1, h_2, \dots, h_m]$.
+3. Pass the sequence through an **FFT Encoder**: a stack of $N$ **Feed-Forward Transformer (FFT) blocks** producing hidden vectors $\mathcal{H}_{\text{pho}} = [h_1, h_2, \dots, h_m]$.
 4. Feed those vectors into a **Duration Predictor** (which predicts how many mel frames $d_i$ each phoneme lasts) and a **Length Regulator** (which repeats each $h_i$ exactly $d_i$ times to produce an expanded sequence of length $n = \sum_{i=1}^m d_i$).
 5. Add positional encodings to the expanded sequence and pass all $n$ frames **in parallel** through an **FFT Decoder** (another stack of $N$ FFT blocks).
 6. Apply a final **linear layer** to map each frame's hidden vector into an **80-dimensional mel spectrogram**.
@@ -235,9 +235,9 @@ FastSpeech solves this with two small modules sitting between the FFT encoder an
 
 1. **Duration Predictor.** Stacked on top of the phoneme encoder's output vectors $h_1, \dots, h_m$, it predicts one scalar **phoneme duration** $d_i$ per phoneme (how many mel frames that phoneme should cover). In FastSpeech 1, it is a **2-layer 1-D convolution** (kernel size 3, $384 \to 384$ channels), each layer followed by **ReLU**, **LayerNorm**, and **dropout**, plus a final **linear layer** outputting one number per phoneme.
    - Instead of predicting $d_i$ directly, it predicts $\log d_i$ (the natural log). Raw phoneme durations are skewed right (most phones are short, a few vowels or pauses are long), so taking the log makes the target distribution closer to a bell curve and prevents large values from dominating the squared error.
-2. **Length Regulator.** Given the phoneme hidden sequence $\mathcal{H}_{pho} = [h_1, h_2, \dots, h_m]$, the predicted duration sequence $\mathcal{D} = [d_1, d_2, \dots, d_m]$, and a positive **length factor** $\alpha$, the Length Regulator repeats each vector $h_i$ exactly $\text{round}(\alpha \cdot d_i)$ times and concatenates the copies:
+2. **Length Regulator.** Given the phoneme hidden sequence $\mathcal{H}_{\text{pho}} = [h_1, h_2, \dots, h_m]$, the predicted duration sequence $\mathcal{D} = [d_1, d_2, \dots, d_m]$, and a positive **length factor** $\alpha$, the Length Regulator repeats each vector $h_i$ exactly $\operatorname{round}(\alpha \cdot d_i)$ times and concatenates the copies:
 
-$$\mathcal{H}_{mel} = \mathcal{LR}(\mathcal{H}_{pho}, \mathcal{D}, \alpha), \qquad n = \sum_{i=1}^{m} \text{round}(\alpha \cdot d_i)$$
+$$\mathcal{H}_{\text{mel}} = \mathcal{LR}(\mathcal{H}_{\text{pho}}, \mathcal{D}, \alpha), \qquad n = \sum_{i=1}^{m} \operatorname{round}(\alpha \cdot d_i)$$
 
 The factor $\alpha$ controls **speaking speed** explicitly without retraining:
 - $\alpha = 1.0$: normal speed.
@@ -264,7 +264,7 @@ Picture the word "maps" as four phoneme vectors $[h_1, h_2, h_3, h_4]$ correspon
   - Rounded: $[4, 7, 3, 6]$
   - Total: $4 + 7 + 3 + 6 = 20\text{ frames} = 20 \times 12.5 = 250.0\text{ ms}$
 
-Notice that two adjacent copies of $h_2$ start out identical inside $\mathcal{H}_{mel}$, yet they do **not** turn into identical mel frames. Adding **positional encodings** before the FFT decoder tells the decoder which copy is frame 1 of the vowel and which is frame 5, so it can draw a smooth onset, middle, and fade-out.
+Notice that two adjacent copies of $h_2$ start out identical inside $\mathcal{H}_{\text{mel}}$, yet they do **not** turn into identical mel frames. Adding **positional encodings** before the FFT decoder tells the decoder which copy is frame 1 of the vowel and which is frame 5, so it can draw a smooth onset, middle, and fade-out.
 
 ```python
 phonemes = ["m", "ae", "p", "s"]
@@ -390,7 +390,7 @@ Suppose a teacher produces two attention heads for $S = 6$ mel frames and $T = 3
 - **Head A (sharp):** `[0.85, 0.10, 0.05]`, `[0.75, 0.20, 0.05]`, `[0.10, 0.80, 0.10]`, `[0.05, 0.70, 0.25]`, `[0.05, 0.75, 0.20]`, `[0.05, 0.10, 0.85]`
   - Row maxima: $0.85 + 0.75 + 0.80 + 0.70 + 0.75 + 0.85 = 4.70$
   - Focus rate: $F_A = 4.70 / 6 \approx 0.7833$
-  - Winning phoneme column per row (`argmax`): `[0, 0, 1, 1, 1, 2]`
+  - Winning phoneme column per row ($\arg\max$): `[0, 0, 1, 1, 1, 2]`
   - Extracted durations: $d = [2, 3, 1]$ (checks out: $2 + 3 + 1 = 6$)
 - **Head B (blurry):** `[0.45, 0.30, 0.25]`, `[0.35, 0.40, 0.25]`, `[0.40, 0.30, 0.30]`, `[0.25, 0.45, 0.30]`, `[0.25, 0.30, 0.45]`, `[0.20, 0.35, 0.45]`
   - Row maxima: $0.45 + 0.40 + 0.40 + 0.45 + 0.45 + 0.45 = 2.60$
@@ -412,7 +412,7 @@ Sum of squared errors $= 0.0097 + 0.0120 + 0.0428 + 0.0347 = 0.0992$.
 Divide by 4 phonemes: $\text{MSE} = 0.0992 / 4 = \mathbf{0.0248}$.
 Converting predictions back with $\exp(\hat{\ell}_i)$ gives roughly $[2.72, 4.48, 2.46, 3.32]$ frames, which round to $[3, 4, 2, 3]$.
 
-In the FastSpeech 1 paper (Table 2, LJSpeech dataset), generating the mel spectrogram took **0.025 s** vs **6.735 s** for autoregressive Transformer TTS (a **269.40×** speedup). Including the WaveGlow vocoder, end-to-end audio synthesis took **0.180 s** vs **6.895 s** (a **38.30×** speedup as reported in Table 2).
+In the FastSpeech 1 paper (Table 2, LJSpeech dataset), generating the mel spectrogram took **0.025 s** vs **6.735 s** for autoregressive Transformer TTS (a $269.40\times$ speedup). Including the WaveGlow vocoder, end-to-end audio synthesis took **0.180 s** vs **6.895 s** (a $38.30\times$ speedup as reported in Table 2).
 
 ### How FastSpeech 2 improves on FastSpeech 1
 
@@ -424,7 +424,7 @@ FastSpeech 1's teacher-student distillation worked, yet it had two drawbacks: tr
 | Duration source | Teacher attention head (max focus rate $F$) | **Montreal Forced Aligner (MFA)** on real audio |
 | Extra prosody inputs | Duration only | **Variance Adaptor**: duration, **pitch** ($F_0$), **energy** |
 | Pitch & energy modelling | Implicit in decoder | Pitch via CWT/iCWT + 256 log bins; energy via STFT L2 norm + 256 bins (MSE losses) |
-| Training pipeline | Two-stage (train teacher, then student) | Single-stage (3× faster training reported) |
+| Training pipeline | Two-stage (train teacher, then student) | Single-stage ($3\times$ faster training reported) |
 | Direct waveform variant | Always needs separate vocoder | Also introduces **FastSpeech 2s** (text to wave directly) |
 | Reported paper config | 6 FFT blocks, dim 384, Conv1D $k=3$, 1536 inner | Table 7: 4 FFT blocks, dim 256, Conv1D $k=9$, 1024 inner |
 
@@ -446,7 +446,7 @@ Three families dominate neural vocoding:
   - a **Multi-Period Discriminator (MPD)** that reshapes the 1-D waveform by prime periods `[2, 3, 5, 7, 11]` to inspect repeating sinusoidal pitch cycles, and
   - a **Multi-Scale Discriminator (MSD)** that inspects the waveform at multiple pooled resolutions to catch long-term structure.
 
-HiFi-GAN reported generating 22.05 kHz audio **167.9× faster than real time** on a single V100 GPU while reaching MOS close to human speech.
+HiFi-GAN reported generating 22.05 kHz audio $167.9\times$ **faster than real time** on a single V100 GPU while reaching MOS close to human speech.
 
 | Vocoder family | Example | Generation | Key trade-off |
 | --- | --- | --- | --- |
@@ -462,7 +462,7 @@ Speech contains repeating sinusoidal pitch cycles and harmonics. Reshaping the 1
 
 You cannot score a TTS system by subtracting the predicted waveform from a recording, because a perfectly natural reading with slightly different timing or pitch would look "wrong" sample by sample. Two complementary evaluations are used instead.
 
-**Mean Opinion Score (MOS)** measures **subjective naturalness**. Human listeners rate each audio clip on a 5-point scale (1 = bad, 5 = excellent), and researchers report the average with a **95% confidence interval**. Here are the LJSpeech MOS results from **FastSpeech 2** Table 1 (all neural models paired with Parallel WaveGAN): ground-truth recordings scored $4.30 \pm 0.07$, ground-truth mel through the vocoder scored $3.92 \pm 0.08$, Tacotron 2 scored $3.70 \pm 0.08$, Transformer TTS scored $3.72 \pm 0.07$, FastSpeech 1 scored $3.68 \pm 0.09$, **FastSpeech 2 scored $3.83 \pm 0.08$**, and FastSpeech 2s scored $3.71 \pm 0.09$. (Notice MOS scores only compare fairly inside the *same* listening test and vocoder; in FastSpeech 1's own test with WaveGlow, ground truth was $4.41$ and FastSpeech 1 was $3.84$.)
+**Mean Opinion Score (MOS)** measures **subjective naturalness**. Human listeners rate each audio clip on a 5-point scale (1 = bad, 5 = excellent), and researchers report the average with a **95% confidence interval**. Here are the LJSpeech MOS results from **FastSpeech 2** Table 1 (all neural models paired with Parallel WaveGAN): ground-truth recordings scored $4.30 \pm 0.07$, ground-truth mel through the vocoder scored $3.92 \pm 0.08$, Tacotron 2 scored $3.70 \pm 0.08$, Transformer TTS scored $3.72 \pm 0.07$, FastSpeech 1 scored $3.68 \pm 0.09$, **FastSpeech 2 scored** $3.83 \pm 0.08$, and FastSpeech 2s scored $3.71 \pm 0.09$. (Notice MOS scores only compare fairly inside the *same* listening test and vocoder; in FastSpeech 1's own test with WaveGlow, ground truth was $4.41$ and FastSpeech 1 was $3.84$.)
 
 **Round-trip (closed-loop) evaluation** measures **intelligibility** automatically: feed text into **TTS**, then feed the generated audio into **ASR** to get text back. Because both ends of the loop are text strings, the metric that directly compares them is **Word Error Rate (WER)** from [Building a classic speech recogniser](learn-asr.html):
 
@@ -498,10 +498,10 @@ For a 10-mark descriptive question explaining **FastSpeech**, draw a clean block
 2. **High-level architecture.** Name it as a **non-autoregressive** parallel acoustic model: phoneme embeddings + positional encoding $\to$ **FFT Encoder** $\to$ **Length Regulator** (guided by a **Duration Predictor**) $\to$ positional encoding $\to$ **FFT Decoder** $\to$ linear layer $\to$ **80-bin mel spectrogram** $\to$ separate **neural vocoder** (e.g., WaveGlow or HiFi-GAN) to waveform.
 3. **Feed-Forward Transformer (FFT) block.** State what is inside each block: multi-head self-attention + residual/LayerNorm, followed by a **2-layer 1-D convolution** network with ReLU + residual/LayerNorm instead of a plain dense FFN. Explain *why*: 1-D convolutions capture tight local dependencies between neighbouring phonemes and mel frames.
 4. **Length mismatch & Duration Predictor.** Note that $m$ phonemes must expand to $n \gg m$ mel frames. Describe the Duration Predictor (2-layer 1-D Conv + ReLU + LayerNorm + dropout + linear layer) predicting each phoneme's frame count $d_i$ in the **log domain**.
-5. **Length Regulator & speed control.** Write $\mathcal{H}_{mel} = \mathcal{LR}(\mathcal{H}_{pho}, \mathcal{D}, \alpha)$: repeat each phoneme vector $h_i$ exactly $\text{round}(\alpha d_i)$ times so total length $n = \sum_i d_i$. State that $\alpha > 1$ slows speech, $\alpha < 1$ speeds it up, with nearly unchanged pitch. Give one tiny 3- or 4-phoneme example.
+5. **Length Regulator & speed control.** Write $\mathcal{H}_{\text{mel}} = \mathcal{LR}(\mathcal{H}_{\text{pho}}, \mathcal{D}, \alpha)$: repeat each phoneme vector $h_i$ exactly $\operatorname{round}(\alpha d_i)$ times so total length $n = \sum_i d_i$. State that $\alpha > 1$ slows speech, $\alpha < 1$ speeds it up, with nearly unchanged pitch. Give one tiny 3- or 4-phoneme example.
 6. **Training via teacher distillation (FastSpeech 1).** Explain that there are no ground-truth phoneme durations in raw datasets, so FastSpeech 1 trains an autoregressive Transformer TTS teacher, chooses the most diagonal attention head (largest focus rate $F$), extracts hard durations $d_i$ by counting frames whose argmax points to phoneme $i$, trains the Duration Predictor with **log-domain MSE loss**, and supervises the mel decoder with **sequence-level knowledge distillation** from teacher-generated mel spectrograms.
 7. **Vocoder step.** Explicitly note that FastSpeech outputs a **mel spectrogram**, not raw audio; a separate neural vocoder turns the mel spectrogram into a playable waveform.
-8. **Benefits & brief FastSpeech 2 note.** Mention parallel mel speedup (269.40× mel, 38.30× end-to-end with WaveGlow in the paper), elimination of skips/repeats on hard sentences, and explicit speed control. Add one sentence distinguishing FastSpeech 2 (replaces teacher distillation with MFA forced alignment, ground-truth mel with MAE loss, and adds pitch and energy predictors in a Variance Adaptor).
+8. **Benefits & brief FastSpeech 2 note.** Mention parallel mel speedup ($269.40\times$ mel, $38.30\times$ end-to-end with WaveGlow in the paper), elimination of skips/repeats on hard sentences, and explicit speed control. Add one sentence distinguishing FastSpeech 2 (replaces teacher distillation with MFA forced alignment, ground-truth mel with MAE loss, and adds pitch and energy predictors in a Variance Adaptor).
 
 ## Do not lose marks here
 
@@ -520,7 +520,7 @@ For a 10-mark descriptive question explaining **FastSpeech**, draw a clean block
 - Concatenative synthesis stitches recorded clips (natural but rigid); HMM-based synthesis (HTS) generates smooth parameters (compact but buzzy).
 - Autoregressive neural TTS (Tacotron 2, Transformer TTS) suffers from **slow frame-by-frame inference**, **attention skips/repeats**, and **exposure bias**.
 - **FastSpeech 1** generates all mel frames in **parallel** using **FFT blocks** (multi-head self-attention + 2-layer 1-D Conv + ReLU + residual + LayerNorm).
-- A **Duration Predictor** predicts each phoneme's log-duration (MSE loss), and a **Length Regulator** repeats each phoneme vector $\text{round}(\alpha d_i)$ times to resolve length mismatch and control speaking speed.
+- A **Duration Predictor** predicts each phoneme's log-duration (MSE loss), and a **Length Regulator** repeats each phoneme vector $\operatorname{round}(\alpha d_i)$ times to resolve length mismatch and control speaking speed.
 - FastSpeech 1 learns durations from an autoregressive teacher's sharpest attention head (max focus rate $F$) and uses sequence-level knowledge distillation; **FastSpeech 2** replaces distillation with MFA alignments, ground-truth mel targets (MAE loss), and a **Variance Adaptor** adding pitch and energy.
 - Neural vocoders invert mel spectrograms to audio: autoregressive (WaveNet), flow-based (WaveGlow), and GAN-based (HiFi-GAN with MPD and MSD).
 - Evaluate **naturalness** with human **MOS** and closed-loop **intelligibility** with round-trip **WER**.

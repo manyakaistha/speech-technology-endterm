@@ -148,7 +148,7 @@ $$y = \underbrace{(W_2 W_1)}_{W'} x + \underbrace{(W_2 b_1 + b_2)}_{b'} = W' x +
 
 Here $W_1$ and $W_2$ are the layer weight matrices, $b_1$ and $b_2$ are the bias vectors, $W' = W_2 W_1$ is one combined matrix, and $b' = W_2 b_1 + b_2$ is one combined bias. By repeating the same expansion, a 100-layer linear network collapses into a single layer $y = W_{\text{eff}} x + b_{\text{eff}}$. It adds thousands of extra numbers to tune and zero extra modelling power. It still cannot solve XOR.
 
-### Worked example: two 2x2 layers collapsing into one
+### Worked example: two $2 \times 2$ layers collapsing into one
 
 Let:
 
